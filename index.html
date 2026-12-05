@@ -33,12 +33,15 @@
     .dark .glossary-term {
       border-bottom-color: #34d399;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    mark.search-hit {
+      background-color: #fef08a;
+      color: #1c1917;
+      border-radius: 0.2rem;
+      padding: 0 0.15rem;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .dark mark.search-hit {
+      background-color: rgba(250, 204, 21, 0.28);
+      color: #fef9c3;
     }
   </style>
 </head>
@@ -61,7 +64,7 @@
               Evidence Index
             </h1>
             <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
-              Clinical Botanical &amp; Functional Food Reference
+              Clinical Botanical &amp; Functional Food Reference (A–Z)
             </p>
           </div>
         </div>
@@ -206,12 +209,11 @@
         </button>
       </div>
 
-      <!-- Individually Collapsible Filter Panels (All Chips Wrap On-Screen When Expanded) -->
+      <!-- Individually Collapsible Filter Panels -->
       <div
         id="filter-drawer"
         class="hidden rounded-2xl border border-stone-200/90 dark:border-stone-800 overflow-hidden divide-y divide-stone-200/80 dark:divide-stone-800"
       >
-
         <!-- Row A: Food & Herb Category -->
         <div id="section-panel-category" class="hidden bg-stone-50/90 dark:bg-stone-900/80 px-3.5 py-2.5 flex flex-col md:flex-row md:items-start gap-2 md:gap-3">
           <div class="w-full md:w-32 shrink-0 flex items-center justify-between md:justify-start md:pt-1">
@@ -219,12 +221,10 @@
               Category
             </span>
           </div>
-          <div id="category-tabs" class="flex flex-wrap items-center gap-1.5 flex-1">
-            <!-- Populated by JS -->
-          </div>
+          <div id="category-tabs" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
         </div>
 
-        <!-- Row B: Health Goal / Body System (Simple vs Advanced) -->
+        <!-- Row B: Health Goal / Body System -->
         <div id="section-panel-health" class="hidden bg-emerald-50/45 dark:bg-emerald-950/20 px-3.5 py-2.5 flex flex-col md:flex-row md:items-start gap-2 md:gap-3">
           <div class="w-full md:w-32 shrink-0 flex md:flex-col items-center md:items-start justify-between md:justify-start gap-1.5 md:pt-0.5">
             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
@@ -247,12 +247,10 @@
               </button>
             </div>
           </div>
-          <div id="system-chips" class="flex flex-wrap items-center gap-1.5 flex-1">
-            <!-- Populated by JS -->
-          </div>
+          <div id="system-chips" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
         </div>
 
-        <!-- Row C: Clinical Safety Screens (Highlights Risks Without Hiding) -->
+        <!-- Row C: Clinical Safety Screens -->
         <div id="section-panel-safety" class="hidden bg-rose-50/45 dark:bg-rose-950/20 px-3.5 py-2.5 flex flex-col md:flex-row md:items-start gap-2 md:gap-3">
           <div class="w-full md:w-32 shrink-0 flex md:flex-col items-baseline md:items-start justify-between md:justify-start md:pt-1">
             <span class="text-[11px] font-bold uppercase tracking-wider text-rose-900 dark:text-rose-300">
@@ -262,11 +260,8 @@
               Flags cautions in red
             </p>
           </div>
-          <div id="safety-screen-pills" class="flex flex-wrap items-center gap-1.5 flex-1">
-            <!-- Populated by JS -->
-          </div>
+          <div id="safety-screen-pills" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
         </div>
-
       </div>
     </div>
   </header>
@@ -285,9 +280,7 @@
     </div>
 
     <!-- Cards Container -->
-    <div id="cards-list" class="space-y-3">
-      <!-- Populated by JS -->
-    </div>
+    <div id="cards-list" class="space-y-3"></div>
 
     <!-- Empty State -->
     <div id="empty-state" class="hidden rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-10 text-center">
@@ -1009,7 +1002,7 @@
         k: "Clinical infusion and dental studies (1–2 g ground berry infusion; topical eugenol) demonstrate reduced postprandial dyspepsia, mild intestinal cramping relief, and local dental analgesia.",
         p: "Eugenol downregulates inflammatory COX-2 prostaglandins and blocks voltage-gated sodium channels in oral pain fibers.",
         x: "Concentrated essential oil is a mucous membrane irritant; high eugenol doses inhibit platelet aggregation (monitor with blood thinners).",
-        l: "PubMed: Pimenta dioica Bioactivities"
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Pimenta+dioica+bioactivities"
       },
       {
         id: "e138",
@@ -1024,7 +1017,7 @@
         k: "Human RCTs (3 g/day seed powder or 200 mg enteric anise oil; 330 mg 3x/day for menopause) show significant reductions in IBS symptom severity and menopausal hot flashes.",
         p: "Trans-anethole relaxes gastrointestinal smooth muscle via calcium-channel modulation and exerts mild phytoestrogenic signaling.",
         x: "Avoid concentrated extracts in hormone-sensitive cancers or pregnancy; rare contact dermatitis or cross-allergy to Apiaceae (celery/carrot family).",
-        l: "PubMed: Anise Oil for IBS Trials"
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Pimpinella+anisum+irritable+bowel+syndrome+trial"
       },
       {
         id: "e139",
@@ -1039,7 +1032,7 @@
         k: "Clinical feeding studies (2.5 g/day dried sweet basil leaf) show significant reductions in fasting blood glucose and postprandial glycemic excursions in type 2 diabetic cohorts.",
         p: "Polyphenolic acids and eugenol inhibit intestinal alpha-glucosidase starch breakdown and protect vascular endothelium from lipid peroxidation.",
         x: "Safe as a culinary herb; ultra-concentrated essential oil contains estragole and potentiates antiplatelet medications.",
-        l: "PubMed: Basil Glycemic Effects in T2D"
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Ocimum+basilicum+diabetes+clinical+trial"
       },
       {
         id: "e140",
@@ -1054,7 +1047,7 @@
         k: "Human clinical trials (1–3 g/day ground bay leaf capsules for 30 days) demonstrated reductions in fasting glucose, LDL cholesterol, and triglycerides alongside increased HDL cholesterol.",
         p: "Polyphenols and cineole enhance insulin receptor signaling and hepatic lipid metabolism.",
         x: "Always remove whole leaves before serving (mechanical choking/GI perforation hazard); additive blood sugar lowering with diabetes medications.",
-        l: "PubMed: Bay Leaf Diabetes Clinical Trial"
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Laurus+nobilis+diabetes+clinical+trial"
       },
       {
         id: "e141",
@@ -1069,7 +1062,7 @@
         k: "Double-blind RCTs (160–480 mg/day standardized 36% anthocyanin fruit extract) show reduced subjective visual fatigue, ciliary muscle spasm, and eye strain in heavy digital device users.",
         p: "Delphinidin and cyanidin anthocyanins accelerate rhodopsin regeneration and strengthen retinal capillary integrity.",
         x: "Berry fruit extract is exceptionally well tolerated; avoid high doses of bilberry leaf extracts which can trigger hypoglycemia.",
-        l: "PubMed: Bilberry Eye Fatigue RCT"
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Vaccinium+myrtillus+visual+fatigue+randomized"
       },
       {
         id: "e142",
@@ -1084,7 +1077,7 @@
         k: "Human RCTs (6 g/day burdock root tea for 42 days) significantly lowered serum interleukin-6, hs-CRP, and oxidative stress markers while improving knee osteoarthritis symptoms.",
         p: "Arctigenin and chlorogenic acid suppress NF-kB inflammatory cytokines while prebiotic inulin nourishes beneficial Bifidobacteria.",
         x: "Potential contact dermatitis in individuals sensitive to the Asteraceae (ragweed/daisy) family; mild diuretic effect.",
-        l: "PubMed: Burdock Knee Osteoarthritis RCT"
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Arctium+lappa+osteoarthritis+randomized"
       },
       {
         id: "e143",
@@ -1099,7 +1092,7 @@
         k: "Randomized clinical trials demonstrate topical Calendula officinalis ointment reduces acute radiation dermatitis severity in breast cancer patients and accelerates venous leg ulcer healing.",
         p: "Triterpenoid saponins and faradiol esters stimulate dermal angiogenesis, epithelialization, and local anti-inflammatory signaling.",
         x: "Asteraceae (ragweed/marigold) cross-allergy; internal consumption contraindicated in pregnancy due to potential uterine contractions.",
-        l: "PubMed: Calendula Radiation Dermatitis RCT"
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Calendula+officinalis+radiation+dermatitis+randomized"
       },
       {
         id: "e144",
@@ -1114,7 +1107,7 @@
         k: "Multiple double-blind RCTs (90 mg caraway oil + 50 mg peppermint oil enteric-coated) confirm significant relief of epigastric pain, pressure, and fullness in functional dyspepsia.",
         p: "Carvone and limonene induce gastrointestinal smooth muscle spasmolysis and reduce visceral hypersensitivity.",
         x: "Generally very safe; high concentrated oil doses can aggravate acid reflux/GERD in sensitive individuals.",
-        l: "PubMed: Caraway & Peppermint Dyspepsia"
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Carum+carvi+peppermint+dyspepsia+randomized"
       },
       {
         id: "e145",
@@ -1129,7 +1122,7 @@
         k: "Double-blind RCTs (2.5 g/day red pepper powder divided before meals for 5 weeks) significantly decreased epigastric pain, fullness, and nausea scores in functional dyspepsia.",
         p: "Repeated TRPV1 receptor activation progressively desensitizes visceral pain-transmitting C-fibers in the gastric mucosa.",
         x: "Initial 48–72 hours frequently cause transient stomach burning before nerve desensitization takes effect; avoid in active peptic ulcers.",
-        l: "PubMed: Red Pepper for Functional Dyspepsia"
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Capsicum+functional+dyspepsia+randomized+trial"
       },
       {
         id: "e146",
@@ -1355,6 +1348,66 @@
         p: "Vanillin modulates olfactory-limbic pathways and exerts TRPV1/antioxidant effects.",
         x: "Exceptionally safe whole spice; choose pure vanilla bean over synthetic coumarin-tainted extracts.",
         l: "https://pubmed.ncbi.nlm.nih.gov/?term=vanillin+apnea+or+stress+randomized+trial"
+      },
+      {
+        id: "e215",
+        n: "Hibiscus Calyx / Sorrel Spice",
+        b: "Hibiscus sabdariffa",
+        t: "Herbs & Spices",
+        f: "Dried Calyx / Botanical Extract",
+        s: "Cardiometabolic",
+        e: "Tier 1 — Strong (Human RCTs)",
+        v: "",
+        plain: "Culinary red sorrel calyces and standardized extracts lower systolic blood pressure, LDL cholesterol, and post-meal triglycerides.",
+        k: "Systematic reviews of RCTs (500–1,000 mg/day calyx extract or 2–3 g/day dried calyx powder) demonstrate reductions in systolic BP (-5 to -8 mmHg), LDL-C, and serum triglycerides.",
+        p: "Delphinidin-3-sambubioside and hibiscus acid inhibit angiotensin-converting enzyme (ACE), stimulate eNOS nitric oxide, and suppress hepatic lipogenesis.",
+        x: "Additive blood pressure lowering with antihypertensive medications; rinse mouth after tart calyx preparations to protect tooth enamel; avoid high-dose extracts in pregnancy.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Hibiscus+sabdariffa+extract+blood+pressure+lipids+meta-analysis"
+      },
+      {
+        id: "e216",
+        n: "Capers & Caper Berry",
+        b: "Capparis spinosa",
+        t: "Herbs & Spices",
+        f: "Pickled Flower Bud & Fruit",
+        s: "Cardiometabolic",
+        e: "Tier 2 — Moderate (Small RCTs)",
+        v: "",
+        plain: "Richest whole-food source of rutin and quercetin; human trials show lower fasting blood sugar, HbA1c, and triglycerides in type 2 diabetes.",
+        k: "Double-blind RCTs (400 mg caper fruit extract 3x/day for 2 months) significantly reduced fasting blood glucose, HbA1c, and serum triglycerides in type 2 diabetic patients.",
+        p: "Rutin, quercetin, and stachydrine inhibit intestinal carbohydrate absorption, reduce hepatic gluconeogenesis, and protect vascular endothelium.",
+        x: "Brined/pickled capers are very high in sodium (rinse well before eating if managing high blood pressure); additive glucose-lowering effect with diabetes drugs.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Capparis+spinosa+randomized+controlled+trial+diabetes"
+      },
+      {
+        id: "e217",
+        n: "Andrographis (King of Bitters)",
+        b: "Andrographis paniculata",
+        t: "Herbs & Spices",
+        f: "Aerial Herb / Standardized Extract",
+        s: "Respiratory",
+        e: "Tier 1 — Strong (Human RCTs)",
+        v: "",
+        plain: "Significantly reduces cough, sore throat, and sinus congestion severity during acute upper respiratory tract infections.",
+        k: "Systematic reviews of >30 RCTs (48–60 mg/day standardized andrographolides) show faster symptom resolution and shorter sick leave in acute upper respiratory tract infections.",
+        p: "Andrographolide inhibits NF-kB inflammatory cytokine production, viral replication signaling, and airway mucus hypersecretion.",
+        x: "Contraindicated in pregnancy (abortifacient/anti-implantation effects in animal models); may lower blood pressure or add to blood thinners and immunosuppressants.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Andrographis+paniculata+respiratory+tract+infection+meta-analysis"
+      },
+      {
+        id: "e218",
+        n: "Lemon Verbena",
+        b: "Aloysia citrodora",
+        t: "Herbs & Spices",
+        f: "Leaf / Polyphenol Herb",
+        s: "Immune / Anti-inflammatory",
+        e: "Tier 2 — Moderate (Small RCTs)",
+        v: "Yes (145°C–170°C / 293°F–338°F) — Crisp citral & limonene citrus-herbal vapor",
+        plain: "Reduces post-exercise muscle soreness and oxidative damage while supporting restorative sleep quality.",
+        k: "Double-blind RCTs (400 mg/day verbascoside-standardized extract) show faster muscle strength recovery after eccentric exercise and improved subjective sleep quality and cortisol balance.",
+        p: "Verbascoside (acteoside) and luteolin activate Nrf2 antioxidant defenses, suppress NF-kB muscle inflammation, and modulate GABA-A signaling.",
+        x: "Very well tolerated in tea and extract forms; rare contact sensitivity in individuals allergic to Verbenaceae plants.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Aloysia+citrodora+randomized+trial+recovery+sleep"
       },
 
       // ==================== SMOKABLES & INHALED ====================
@@ -2275,6 +2328,51 @@
         x: "Exceptionally well tolerated; discard any zucchini that tastes intensely bitter (rare cucurbitacin toxin).",
         l: "https://pubmed.ncbi.nlm.nih.gov/?term=Cucurbita+pepo+lutein+carotenoids"
       },
+      {
+        id: "e219",
+        n: "Tart Cherries (Whole / Frozen Montmorency)",
+        b: "Prunus cerasus",
+        t: "Fruits & Vegetables",
+        f: "Stone Fruit",
+        s: "Immune / Anti-inflammatory",
+        e: "Tier 1 — Strong (Human RCTs)",
+        v: "",
+        plain: "Whole and frozen tart cherries ease post-workout muscle soreness, lower serum uric acid and gout flare risk, and support sleep quality.",
+        k: "RCTs and crossover trials (45–100 whole cherries or 280 g/day frozen Montmorency cherries) show reduced serum uric acid, lower inflammatory CRP, and improved exercise recovery and sleep efficiency.",
+        p: "Cyanidin anthocyanins inhibit COX-1/COX-2 prostaglandins and xanthine oxidase uric acid synthesis while intact pectin fiber slows sugar absorption and natural melatonin supports circadian sleep.",
+        x: "Contains sorbitol and fructose (high-FODMAP trigger for IBS bloating in large servings); very safe whole food.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=tart+cherries+uric+acid+gout+inflammation+trial"
+      },
+      {
+        id: "e220",
+        n: "Purslane",
+        b: "Portulaca oleracea",
+        t: "Fruits & Vegetables",
+        f: "Succulent Leafy Green",
+        s: "Cardiometabolic",
+        e: "Tier 2 — Moderate (Small RCTs)",
+        v: "",
+        plain: "Richest leafy-green source of plant omega-3 alpha-linolenic acid (ALA); lowers triglycerides, LDL cholesterol, and fasting glucose in type 2 diabetes.",
+        k: "Meta-analyses of human RCTs (180 mg/day seed/aerial extract or 10 g/day purslane powder for 5–8 weeks) show significant reductions in fasting blood glucose, triglycerides, and total cholesterol.",
+        p: "Alpha-linolenic acid (ALA), betalains, norepinephrine, and melatonin improve insulin receptor signaling and vascular lipid metabolism.",
+        x: "VERY HIGH OXALATE: Among the highest-oxalate greens (avoid heavy regular intake if prone to calcium-oxalate kidney stones); avoid concentrated extracts in pregnancy.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Portulaca+oleracea+diabetes+lipids+meta-analysis"
+      },
+      {
+        id: "e221",
+        n: "Watercress",
+        b: "Nasturtium officinale",
+        t: "Fruits & Vegetables",
+        f: "Cruciferous Leafy Green",
+        s: "Cardiometabolic",
+        e: "Tier 1 — Strong (Human RCTs)",
+        v: "",
+        plain: "High-nitrate, low-oxalate cruciferous green that protects lymphocyte DNA from exercise-induced oxidative stress and supports vascular health.",
+        k: "Human RCTs (85 g/day fresh watercress for 8 weeks) demonstrated significant reductions in basal and exercise-induced lymphocyte DNA damage alongside elevated plasma beta-carotene and lutein.",
+        p: "Gluconasturtiin hydrolyzes via myrosinase into phenethyl isothiocyanate (PEITC), activating Nrf2 phase-2 detox enzymes while inorganic nitrates boost nitric oxide.",
+        x: "High in Vitamin K1 (keep daily intake steady on warfarin); very low in oxalates compared to spinach.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Nasturtium+officinale+DNA+damage+randomized+trial"
+      },
 
       // ==================== LEGUMES, GRAINS, NUTS & SEEDS ====================
       {
@@ -2757,6 +2855,51 @@
         x: "Naturally gluten-free; exceptionally low glycemic impact.",
         l: "https://pubmed.ncbi.nlm.nih.gov/?term=Eragrostis+tef+glycemic+or+iron+human"
       },
+      {
+        id: "e222",
+        n: "Barley Sprouts / Young Barley Grass",
+        b: "Hordeum vulgare",
+        t: "Legumes, Grains, Nuts & Seeds",
+        f: "Sprouted Cereal Grass",
+        s: "Cardiometabolic",
+        e: "Tier 2 — Moderate (Small RCTs)",
+        v: "",
+        plain: "Young barley leaf powder lowers LDL cholesterol oxidation, fasting blood sugar, and HbA1c in type 2 diabetes.",
+        k: "Human RCTs (1.2–15 g/day young barley leaf extract for 4–12 weeks) demonstrate reduced LDL oxidation susceptibility, lower HbA1c, and elevated superoxide dismutase (SOD) antioxidant activity.",
+        p: "Saponarin, lutonarin flavonoids, and superoxide dismutase quench vascular free radicals and inhibit hepatic glucose production.",
+        x: "While young leaves harvested before grain formation are naturally gluten-free, cross-contamination can occur—choose certified gluten-free if celiac.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=young+barley+leaf+LDL+oxidation+or+diabetes+trial"
+      },
+      {
+        id: "e223",
+        n: "Fava Beans / Broad Beans",
+        b: "Vicia faba",
+        t: "Legumes, Grains, Nuts & Seeds",
+        f: "Legume",
+        s: "Neurological / Mood",
+        e: "Tier 2 — Moderate (Small RCTs)",
+        v: "",
+        plain: "Natural whole-food source of L-DOPA (dopamine precursor) alongside dense soluble fiber and plant protein.",
+        k: "Clinical pharmacokinetic studies confirm cooked fava beans (100–250 g) measurably raise plasma L-DOPA and temporarily improve motor 'on' time in Parkinson's disease.",
+        p: "Naturally occurring L-3,4-dihydroxyphenylalanine (L-DOPA) crosses the blood-brain barrier to replenish striatal dopamine while resistant starch feeds butyrate-producing gut flora.",
+        x: "G6PD DEFICIENCY WARNING: Vicine and convicine glycosides can trigger severe hemolytic anemia ('favism') in G6PD-deficient individuals. Also interacts with MAOIs and Parkinson's levodopa medications.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Vicia+faba+levodopa+Parkinson+clinical"
+      },
+      {
+        id: "e224",
+        n: "Tiger Nuts (Chufa)",
+        b: "Cyperus esculentus",
+        t: "Legumes, Grains, Nuts & Seeds",
+        f: "Root Tuber / Prebiotic",
+        s: "Gastrointestinal",
+        e: "Tier 2 — Moderate (Small RCTs)",
+        v: "",
+        plain: "Nut-free, gluten-free root tuber rich in resistant starch and oleic acid that feeds beneficial gut bacteria and supports bowel regularity.",
+        k: "Human microbiome and glycemic trials show tiger nut flour/milk increases fecal Bifidobacteria and Akkermansia while producing lower post-meal glucose spikes than refined grains.",
+        p: "Type-2/3 resistant starch and arabinoxylan fibers ferment into colonic butyrate while monounsaturated oleic acid slows gastric emptying.",
+        x: "Botanically a root tuber rather than a tree nut (safe for tree nut allergies); start with small portions (15–30 g) to let gut flora adapt to high resistant starch.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Cyperus+esculentus+resistant+starch+or+microbiome"
+      },
 
       // ==================== MUSHROOMS ====================
       {
@@ -2984,6 +3127,36 @@
         x: "Well tolerated; additive effect with prescription diuretics.",
         l: "https://pubmed.ncbi.nlm.nih.gov/?term=Wolfiporia+extensa+clinical+trial"
       },
+      {
+        id: "e225",
+        n: "Chanterelle",
+        b: "Cantharellus cibarius",
+        t: "Mushrooms",
+        f: "Culinary Fungus",
+        s: "Immune / Anti-inflammatory",
+        e: "Tier 2 — Moderate (Small RCTs)",
+        v: "",
+        plain: "Wild-harvested golden mushroom rich in natural Vitamin D2 (ergocalciferol), beta-glucans, and beta-carotene.",
+        k: "Human bioavailability trials confirm wild Cantharellus cibarius provides well-absorbed Vitamin D2 (~10–25 mcg per 100 g) that raises serum 25(OH)D2 alongside immunomodulatory beta-glucans.",
+        p: "1,3/1,6-beta-glucans prime innate macrophage Dectin-1 receptors while ergocalciferol and carotenoids support bone and mucosal immunity.",
+        x: "Ensure commercial or expert-verified identification (never confuse with toxic jack-o'-lantern mushrooms); always cook thoroughly.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Cantharellus+cibarius+vitamin+D+bioavailability"
+      },
+      {
+        id: "e226",
+        n: "Shaggy Mane (Lawyer's Wig)",
+        b: "Coprinus comatus",
+        t: "Mushrooms",
+        f: "Culinary / Medicinal Fungus",
+        s: "Cardiometabolic",
+        e: "Tier 2 — Moderate (Small RCTs)",
+        v: "",
+        plain: "Supports post-meal blood sugar control and insulin sensitivity in type 2 diabetes.",
+        k: "Human clinical pilot trials (1.5–3 g/day dried Coprinus comatus fruiting body) demonstrate modest reductions in postprandial blood glucose and HbA1c.",
+        p: "Comatin, vanadium-rich polysaccharides, and beta-glucans inhibit intestinal alpha-glucosidase and enhance peripheral glucose uptake.",
+        x: "Unlike ink cap (Coprinopsis atramentaria), Coprinus comatus contains negligible coprine, though avoiding alcohol around wild specimens and cooking promptly after harvest is advised; monitor blood sugar on diabetes drugs.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Coprinus+comatus+hypoglycemic+or+diabetes"
+      },
 
       // ==================== SEAWEEDS & ALGAE ====================
       {
@@ -3195,6 +3368,36 @@
         p: "Phlorotannins potently inhibit alpha-amylase and alpha-glucosidase carbohydrate-digesting enzymes.",
         x: "HIGH IODINE ALERT: Whole bladderwrack contains high, variable iodine (can trigger thyroid dysfunction); avoid in thyroid disease, pregnancy, or with blood thinners.",
         l: "https://pubmed.ncbi.nlm.nih.gov/?term=Fucus+vesiculosus+postprandial+insulin+randomized"
+      },
+      {
+        id: "e227",
+        n: "Ecklonia Cava",
+        b: "Ecklonia cava",
+        t: "Seaweeds & Algae",
+        f: "Brown Seaweed Polyphenol Extract",
+        s: "Cardiometabolic",
+        e: "Tier 1 — Strong (Human RCTs)",
+        v: "",
+        plain: "Phlorotannin-rich brown alga (dieckol) that lowers LDL cholesterol, post-meal blood sugar, and abdominal fat mass.",
+        k: "Double-blind RCTs (144–400 mg/day Ecklonia cava polyphenols for 12 weeks) demonstrate significant reductions in total cholesterol, LDL-C, fasting glucose, HbA1c, and body fat percentage.",
+        p: "Dieckol and eckol phlorotannins inhibit alpha-glucosidase, pancreatic lipase, and HMG-CoA reductase while activating AMPK.",
+        x: "Choose purified polyphenol extracts standardized for low iodine if managing thyroid conditions; additive glucose-lowering effect with diabetes medications.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Ecklonia+cava+cholesterol+or+glucose+randomized+trial"
+      },
+      {
+        id: "e228",
+        n: "Dunaliella Salina (Microalgae Carotenoids)",
+        b: "Dunaliella salina",
+        t: "Seaweeds & Algae",
+        f: "Halophilic Microalgae",
+        s: "Immune / Anti-inflammatory",
+        e: "Tier 2 — Moderate (Small RCTs)",
+        v: "",
+        plain: "Natural microalgae source of mixed 9-cis and all-trans beta-carotene that protects skin from UV erythema and reduces LDL oxidation.",
+        k: "Human RCTs (24–30 mg/day Dunaliella carotenoids) significantly reduce UV-induced skin erythema and LDL lipid peroxidation without the risks of synthetic beta-carotene.",
+        p: "9-cis beta-carotene isomer quenches singlet oxygen and converts to retinoids while supporting epithelial antioxidant defense.",
+        x: "Very safe whole-alga carotenoid; take with a fat-containing meal; high-dose isolated beta-carotene supplements are avoided in heavy smokers.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Dunaliella+salina+carotenoids+human+trial"
       },
 
       // ==================== TEAS & BEVERAGES ====================
@@ -3537,1119 +3740,965 @@
         s: "Gastrointestinal",
         e: "Tier 1 — Strong (Human RCTs)",
         v: "",
-        plain: "Caffeine-free roasted root coffee alternative rich in prebiotic inulin that relieves constipation and feeds Bifidobacteria.",
-        k: "RCTs confirm chicory inulin significantly increases stool frequency in chronic constipation and boosts fecal Bifidobacterium abundance.",
+        plain: "Caffeine-free roasted root coffee alternative rich in prebiotic inulin that feeds Bifidobacteria and relieves constipation.",
+        k: "Human RCTs confirm chicory-derived inulin significantly increases stool frequency and beneficial Bifidobacterium abundance while supporting glycemic control.",
         p: "Inulin-type fructans ferment into butyrate and propionate short-chain fatty acids in the colon.",
-        x: "High-FODMAP inulin trigger (start slowly to avoid gas in IBS); cross-reacts in severe ragweed/daisy allergy; avoid medicinal doses in pregnancy.",
-        l: "https://pubmed.ncbi.nlm.nih.gov/?term=chicory+inulin+constipation+randomized+trial"
+        x: "High-FODMAP inulin food (starts gas/bloating in IBS—begin with small cups); cross-reacts in ragweed/Asteraceae allergy.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=chicory+inulin+constipation+bifidobacteria+randomized"
+      },
+      {
+        id: "e229",
+        n: "Bergamot Juice & Polyphenol Extract",
+        b: "Citrus bergamia",
+        t: "Teas & Beverages",
+        f: "Citrus Polyphenol Juice / Extract",
+        s: "Cardiometabolic",
+        e: "Tier 1 — Strong (Human RCTs)",
+        v: "",
+        plain: "Calabrian citrus rich in melitidin and brutieridin that lowers LDL cholesterol, triglycerides, and liver fat while raising HDL.",
+        k: "Clinical RCTs (500–1,000 mg/day bergamot polyphenol fraction or juice) demonstrate 15–25% reductions in LDL-C and triglycerides, increased HDL-C, and improved fatty liver markers.",
+        p: "Brutieridin and melitidin possess statin-like HMG-CoA reductase inhibitory moieties alongside AMPK activation and vascular nitric oxide support.",
+        x: "Contains bergamottin furanocoumarins—can mildly inhibit CYP3A4 drug metabolism and increase skin photosensitivity in concentrated extracts; additive with statins or blood pressure meds.",
+        l: "https://pubmed.ncbi.nlm.nih.gov/?term=Citrus+bergamia+cholesterol+or+metabolic+syndrome+trial"
       }
     ];
 
+    // Permanent A–Z alphabetical sort by entry name on startup
+    const ALPHA_COLLATOR = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+    ENTRIES.sort((a, b) => ALPHA_COLLATOR.compare(a.n, b.n));
+
     const CATEGORIES = [
-      'All',
-      'Herbs & Spices',
-      'Smokables & Inhaled',
-      'Fruits & Vegetables',
-      'Legumes, Grains, Nuts & Seeds',
-      'Mushrooms',
-      'Seaweeds & Algae',
-      'Teas & Beverages'
+      "All",
+      "Herbs & Spices",
+      "Smokables & Inhaled",
+      "Fruits & Vegetables",
+      "Legumes, Grains, Nuts & Seeds",
+      "Mushrooms",
+      "Seaweeds & Algae",
+      "Teas & Beverages"
     ];
 
+    const CATEGORY_COLORS = {
+      "Herbs & Spices": "bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800/70",
+      "Smokables & Inhaled": "bg-purple-50 text-purple-800 border-purple-200/80 dark:bg-purple-950/50 dark:text-purple-200 dark:border-purple-800/70",
+      "Fruits & Vegetables": "bg-emerald-50 text-emerald-800 border-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-800/70",
+      "Legumes, Grains, Nuts & Seeds": "bg-orange-50 text-orange-800 border-orange-200/80 dark:bg-orange-950/50 dark:text-orange-200 dark:border-orange-800/70",
+      "Mushrooms": "bg-stone-100 text-stone-800 border-stone-300/80 dark:bg-stone-800 dark:text-stone-200 dark:border-stone-700",
+      "Seaweeds & Algae": "bg-teal-50 text-teal-800 border-teal-200/80 dark:bg-teal-950/50 dark:text-teal-200 dark:border-teal-800/70",
+      "Teas & Beverages": "bg-sky-50 text-sky-800 border-sky-200/80 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-800/70"
+    };
+
     const SYSTEMS = [
-      'All',
-      'Cardiometabolic',
-      'Neurological / Mood',
-      'Immune / Anti-inflammatory',
-      'Gastrointestinal',
-      'Respiratory',
-      'Hormonal / Reproductive',
-      'Hepatoprotective / Renal'
+      "Cardiometabolic",
+      "Neurological / Mood",
+      "Gastrointestinal",
+      "Immune / Anti-inflammatory",
+      "Respiratory",
+      "Hormonal / Reproductive",
+      "Hepatoprotective / Renal"
     ];
 
     const SIMPLE_GOALS = [
-      { id: 'All', label: 'All Goals', systems: null, keywords: [] },
-      { id: 'sleep', label: 'Sleep & Relaxation', systems: ['Neurological / Mood'], keywords: ['sleep', 'insomnia', 'relaxation', 'sedative', 'gaba', 'melatonin', 'bedtime'] },
-      { id: 'stress', label: 'Stress & Anxiety', systems: ['Neurological / Mood'], keywords: ['anxiety', 'stress', 'cortisol', 'burnout', 'calm', 'mood', 'depression'] },
-      { id: 'bp', label: 'Blood Pressure', systems: ['Cardiometabolic'], keywords: ['blood pressure', 'hypertension', 'systolic', 'nitric oxide', 'dilation', 'ace'] },
-      { id: 'cholesterol', label: 'Cholesterol & Heart', systems: ['Cardiometabolic'], keywords: ['cholesterol', 'ldl', 'triglycerides', 'cardiovascular', 'arterial', 'plaque'] },
-      { id: 'sugar', label: 'Blood Sugar', systems: ['Cardiometabolic'], keywords: ['blood sugar', 'glucose', 'hba1c', 'insulin', 'glycemic', 'diabetes'] },
-      { id: 'pain', label: 'Joint Pain & Inflammation', systems: ['Immune / Anti-inflammatory'], keywords: ['pain', 'osteoarthritis', 'arthritis', 'inflammation', 'cramp', 'soreness', 'gout'] },
-      { id: 'gut', label: 'Digestion & Gut', systems: ['Gastrointestinal'], keywords: ['ibs', 'nausea', 'heartburn', 'reflux', 'ulcer', 'constipation', 'gut', 'microbiome', 'sibo'] },
-      { id: 'focus', label: 'Focus & Memory', systems: ['Neurological / Mood'], keywords: ['memory', 'cognitive', 'focus', 'alertness', 'brain', 'ngf', 'bdnf'] },
-      { id: 'immunity', label: 'Colds & Immunity', systems: ['Immune / Anti-inflammatory', 'Respiratory'], keywords: ['immune', 'allergic', 'rhinitis', 'cough', 'airway', 'nk cell', 'infection', 'uti'] },
-      { id: 'hormones', label: 'Hormones & Thyroid', systems: ['Hormonal / Reproductive'], keywords: ['hot flash', 'menopaus', 'thyroid', 'iodine', 'pcos', 'pms', 'estrogen'] },
-      { id: 'liver', label: 'Liver & Kidney', systems: ['Hepatoprotective / Renal'], keywords: ['liver', 'fatty liver', 'alt', 'ast', 'kidney', 'uti', 'detox', 'cirrhosis'] }
+      { id: "heart", label: "Heart, Blood Pressure & Cholesterol", match: (e) => /blood pressure|hypertension|cholesterol|ldl|triglyceride|cardiovascular|endothelial|arterial|heart/i.test(`${e.plain} ${e.k} ${e.s}`) },
+      { id: "sugar", label: "Blood Sugar & Metabolism", match: (e) => /blood sugar|glucose|insulin|hba1c|diabetes|glycemic|metabolic/i.test(`${e.plain} ${e.k}`) },
+      { id: "gut", label: "Digestion, IBS & Gut Microbiome", match: (e) => e.s === "Gastrointestinal" || /constipation|ibs|bloating|nausea|ulcer|reflux|microbiome|butyrate|bifidobacteria/i.test(`${e.plain} ${e.k}`) },
+      { id: "brain", label: "Stress, Sleep, Mood & Memory", match: (e) => e.s === "Neurological / Mood" || /anxiety|stress|sleep|insomnia|memory|cognitive|depression|mood|focus/i.test(`${e.plain} ${e.k}`) },
+      { id: "pain", label: "Joints, Pain & Inflammation", match: (e) => /osteoarthritis|joint|pain|migraine|soreness|cramp|cramping|inflammation|crp/i.test(`${e.plain} ${e.k}`) },
+      { id: "immune", label: "Immunity, Colds & Breathing", match: (e) => e.s === "Respiratory" || /immune|cold|influenza|bronchitis|sinus|allergic|rhinitis|asthma|antiviral|uti/i.test(`${e.plain} ${e.k}`) },
+      { id: "hormone", label: "Hormones, Menopause & Prostate", match: (e) => e.s === "Hormonal / Reproductive" || /menopaus|hot flash|pms|pcos|prostate|thyroid|libido|testosterone|lactat/i.test(`${e.plain} ${e.k}`) },
+      { id: "liver", label: "Liver, Kidney & Detox", match: (e) => e.s === "Hepatoprotective / Renal" || /liver|fatty liver|alt\/ast|detox|kidney stone|uric acid|gout/i.test(`${e.plain} ${e.k}`) }
     ];
 
     const SAFETY_SCREENS = [
       {
-        id: 'pregnancy',
-        label: 'Pregnancy / Nursing',
-        badge: 'Pregnancy Caution',
-        regex: /pregnan|abortifacient|uterine|emmenagogue|nursing|breastfeeding/i
+        id: "anticoagulants",
+        label: "Blood Thinners / Warfarin",
+        regex: /warfarin|coumadin|anticoagulant|antiplatelet|bleeding|clotting|clopidogrel|aspirin|doac|vitamin k|inr|platelet/i
       },
       {
-        id: 'bleeding',
-        label: 'Warfarin / Blood Thinners',
-        badge: 'Bleeding / Warfarin Alert',
-        regex: /warfarin|platelet|bleeding|anticoagulant|clotting|fibrinolytic|vitamin k|coumadin/i
+        id: "pregnancy",
+        label: "Pregnancy / Nursing",
+        regex: /pregnan|abortifacient|uterine|breastfeeding|lactat|emmenagogue/i
       },
       {
-        id: 'cyp450',
-        label: 'Prescription Rx (CYP450)',
-        badge: 'Drug Metabolism Alert',
-        regex: /cyp3a4|cyp2c9|cyp2c19|cyp2d6|cyp1a2|p-gp|birth control|statins|transplant/i
+        id: "cyp",
+        label: "Rx Med Interactions (CYP/P-gp)",
+        regex: /cyp3a4|cyp2c9|cyp2c19|cyp2d6|cyp1a2|p-gp|p-glycoprotein|inactivates birth control|statins|transplant|digoxin|levothyroxine|space 2 hours|space at least 2 hours|separate 2 hours|separate 4 hours/i
       },
       {
-        id: 'thyroid',
-        label: 'Thyroid / Iodine Limits',
-        badge: 'Thyroid / Iodine Caution',
-        regex: /thyroid|iodine|levothyroxine|goitrogen|thyrotoxicosis/i
+        id: "bp_sugar_meds",
+        label: "BP / Diabetes Meds",
+        regex: /additive blood pressure|additive hypotension|antihypertensive|blood pressure med|hypoglycemia|diabetes med|insulin/i
       },
       {
-        id: 'cns',
-        label: 'SSRIs / Sedatives',
-        badge: 'SSRI / Sedative Overlap',
-        regex: /ssri|serotonin|maoi|sedat|benzodiazepine|alcohol|drowsiness|sleep aids/i
+        id: "sedatives",
+        label: "SSRIs / Sedatives",
+        regex: /ssri|snri|maoi|serotonin|benzodiazepine|sedative|sleep aid|drowsiness|sedation/i
       },
       {
-        id: 'bp_glucose',
-        label: 'BP / Diabetes Meds',
-        badge: 'Additive BP / Sugar Drop',
-        regex: /hypoglycemi|hypotens|blood pressure|insulin|antihypertensive|blood sugar/i
+        id: "oxalates",
+        label: "Kidney Stones / High Oxalate",
+        regex: /oxalate|kidney stone|nephropathy/i
       },
       {
-        id: 'oxalates',
-        label: 'Kidney Stones / Gallstones',
-        badge: 'Oxalate / Gallstone Caution',
-        regex: /oxalate|kidney stone|nephrolithiasis|gallstone|biliary|gallbladder/i
+        id: "thyroid",
+        label: "Thyroid Conditions",
+        regex: /thyroid|iodine|goitrogen|levothyroxine|tsh/i
+      },
+      {
+        id: "fodmap",
+        label: "IBS / High-FODMAP",
+        regex: /fodmap|fructan|sorbitol|mannitol/i
+      },
+      {
+        id: "allergens",
+        label: "Major Allergens",
+        regex: /allerg|tree nut|peanut|sesame|soy|ragweed|asteraceae|apiaceae|latex|gluten|celiac/i
       }
     ];
 
-    const GLOSSARY = {
-      'osteoarthritis': 'Wear-and-tear joint pain and stiffness.',
-      'antiplatelet': 'Slows blood cells from clumping together to form clots.',
-      'anticoagulants': 'Prescription blood-thinning medications (like warfarin or Eliquis).',
-      'postprandial': 'Happening right after eating a meal.',
-      'glycemic': 'Related to blood sugar (glucose) levels.',
-      'hba1c': 'A 3-month average measure of blood sugar levels.',
-      'systolic': 'The top number in a blood pressure reading.',
-      'diastolic': 'The bottom number in a blood pressure reading.',
-      'hypotension': 'Abnormally low blood pressure (can cause dizziness).',
-      'hypoglycemia': 'Abnormally low blood sugar (can cause shakiness or weakness).',
-      'endothelial': 'The delicate inner lining of your blood vessels.',
-      'vasodilation': 'Relaxing and widening of blood vessels to improve blood flow.',
-      'hepatotoxicity': 'Stress or injury to the liver.',
-      'abortifacient': 'Can trigger uterine contractions or miscarriage during pregnancy.',
-      'oxalate': 'A natural plant compound that can bind calcium to form kidney stones in prone people.',
-      'bioavailability': 'How much of a nutrient or herb actually enters your bloodstream.',
-      'antiemetic': 'Helps prevent or relieve nausea and vomiting.',
-      'dysmenorrhea': 'Painful menstrual cramps.',
-      'anxiolytic': 'Helps calm anxiety and nervous tension.',
-      'phytoestrogen': 'A gentle plant compound that mimics or balances estrogen signaling.'
+    const GLOSSARY_TERMS = {
+      "RCT": "Randomized Controlled Trial — gold-standard human clinical study comparing an active intervention against a placebo or control.",
+      "RCTs": "Randomized Controlled Trials — gold-standard human clinical studies comparing an active intervention against a placebo or control.",
+      "Meta-analyses": "Statistical pooling of multiple independent clinical trials to determine overall effect size and consistency.",
+      "Meta-analysis": "Statistical pooling of multiple independent clinical trials to determine overall effect size and consistency.",
+      "AMPK": "AMP-activated protein kinase — cellular energy sensor that enhances glucose uptake and fat oxidation.",
+      "NF-kB": "Nuclear factor kappa B — master protein complex that drives inflammatory cytokine production.",
+      "Nrf2": "Nuclear factor erythroid 2-related factor 2 — transcription factor that switches on cellular antioxidant and detox enzymes.",
+      "eNOS": "Endothelial nitric oxide synthase — enzyme in blood vessel linings that generates nitric oxide to relax and widen arteries.",
+      "GABA-A": "Primary inhibitory neurotransmitter receptor in the brain responsible for calming neural excitability.",
+      "COX-2": "Cyclooxygenase-2 — enzyme that produces pain- and inflammation-signaling prostaglandins.",
+      "5-LOX": "5-lipoxygenase — enzyme that synthesizes pro-inflammatory leukotrienes in joints and airways.",
+      "CYP3A4": "Major liver and intestinal enzyme responsible for metabolizing roughly 50% of prescription medications.",
+      "P-gp": "P-glycoprotein — cellular efflux pump that regulates how much of a drug is absorbed into the bloodstream.",
+      "FODMAP": "Fermentable oligosaccharides, disaccharides, monosaccharides, and polyols — short-chain carbs that can trigger gas/bloating in IBS.",
+      "HOMA-IR": "Homeostatic Model Assessment for Insulin Resistance — clinical score calculated from fasting glucose and insulin.",
+      "WOMAC": "Western Ontario and McMaster Universities Osteoarthritis Index — validated clinical score for joint pain and stiffness.",
+      "hs-CRP": "High-sensitivity C-reactive protein — blood biomarker of systemic vascular and tissue inflammation."
     };
 
-    const SHORTLIST_STORAGE_KEY = 'evidence-index-shortlist-v1';
-    const THEME_STORAGE_KEY = 'evidence-index-theme-v1';
+    const TIER_DEFINITIONS = {
+      "Tier 1 — Strong (Human RCTs)": "Supported by multiple randomized controlled human trials, Cochrane reviews, or large prospective cohorts with consistent clinical outcomes.",
+      "Tier 2 — Moderate (Small RCTs)": "Supported by smaller human clinical trials, pilot studies, pharmacokinetic trials, or authoritative pharmacopeial monographs."
+    };
 
-    const memoryStorageFallback = Object.create(null);
-
-    function safeStorageGet(key) {
-      try {
-        if (typeof window !== 'undefined' && window.localStorage) {
-          const val = window.localStorage.getItem(key);
-          if (val !== null) {
-            memoryStorageFallback[key] = val;
-            return val;
-          }
-        }
-      } catch (e) {}
-      return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key)
-        ? memoryStorageFallback[key]
-        : null;
-    }
-
-    function safeStorageSet(key, value) {
-      memoryStorageFallback[key] = value;
-      try {
-        if (typeof window !== 'undefined' && window.localStorage) {
-          window.localStorage.setItem(key, value);
-        }
-      } catch (e) {}
-    }
-
-    const state = {
-      category: 'All',
-      filterMode: 'simple',
-      goal: 'All',
-      system: 'All',
-      form: '',
-      query: '',
-      shortlistOnly: false,
-      shortlistIds: new Set(),
+    // State
+    let state = {
+      search: "",
+      category: "All",
+      healthMode: "simple", // "simple" | "advanced"
+      selectedSimpleGoal: null,
+      selectedSystem: null,
       activeScreens: new Set(),
+      shortlist: new Set(),
+      onlyShortlist: false,
       expandedIds: new Set(),
       openSections: {
-        category: window.innerWidth >= 768,
-        health: window.innerWidth >= 768,
-        safety: window.innerWidth >= 768
+        category: false,
+        health: false,
+        safety: false
       }
     };
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function normalizeText(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function initTheme() {
+    // Safe localStorage wrapper
+    function loadShortlist() {
       try {
-        const saved = safeStorageGet(THEME_STORAGE_KEY);
-        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
+        const raw = localStorage.getItem("evidence_index_shortlist_v1");
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            state.shortlist = new Set(arr);
+          }
+        }
+      } catch (e) {
+        // Fallback in sandboxed iframe
+      }
+    }
+
+    function saveShortlist() {
+      try {
+        localStorage.setItem("evidence_index_shortlist_v1", JSON.stringify([...state.shortlist]));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function loadTheme() {
+      try {
+        const saved = localStorage.getItem("evidence_index_theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
         }
       } catch (e) {}
     }
 
     function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      safeStorageSet(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
-    }
-
-    function loadShortlist() {
+      const isDark = document.documentElement.classList.toggle("dark");
       try {
-        const raw = safeStorageGet(SHORTLIST_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          parsed.forEach(id => {
-            if (ENTRIES.some(e => e.id === id)) {
-              state.shortlistIds.add(id);
-            }
-          });
-        }
+        localStorage.setItem("evidence_index_theme", isDark ? "dark" : "light");
       } catch (e) {}
     }
 
-    function saveShortlist() {
-      try {
-        safeStorageSet(SHORTLIST_STORAGE_KEY, JSON.stringify(Array.from(state.shortlistIds)));
-      } catch (e) {}
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/['’".,\/#!$%\^&\*;:{}=\-_`~()]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
     }
 
-    function toggleShortlistItem(entryId) {
-      if (!entryId || !ENTRIES.some(e => e.id === entryId)) return;
-      if (state.shortlistIds.has(entryId)) {
-        state.shortlistIds.delete(entryId);
-      } else {
-        state.shortlistIds.add(entryId);
-      }
-      saveShortlist();
-      renderResults();
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function loadStateFromUrl() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('q')) state.query = params.get('q');
-        if (params.get('cat') && CATEGORIES.includes(params.get('cat'))) state.category = params.get('cat');
-        if (params.get('mode') === 'advanced') state.filterMode = 'advanced';
-        if (params.get('goal') && SIMPLE_GOALS.some(g => g.id === params.get('goal'))) state.goal = params.get('goal');
-        if (params.get('sys') && SYSTEMS.includes(params.get('sys'))) state.system = params.get('sys');
-        if (params.get('form')) state.form = params.get('form');
-        if (params.get('shortlist') === '1') state.shortlistOnly = true;
-        if (params.get('shortlistIds')) {
-          params.get('shortlistIds').split(',').forEach(rawId => {
-            const cleanId = rawId.trim();
-            if (ENTRIES.some(e => e.id === cleanId)) {
-              state.shortlistIds.add(cleanId);
-            }
-          });
-          saveShortlist();
-        }
-        if (params.get('screens')) {
-          params.get('screens').split(',').forEach(s => {
-            if (SAFETY_SCREENS.some(sc => sc.id === s)) state.activeScreens.add(s);
-          });
-        }
-        const searchInput = document.getElementById('search-input');
-        if (searchInput && state.query) searchInput.value = state.query;
-      } catch (e) {}
+    function extractStudiedIntake(entry) {
+      const match = entry.k.match(/\(([^)]*(?:mg|g|mL|cup|cups|tbsp|tsp|nut|nuts|apple|apples|kiwifruit|prune|prunes|avocado|pear|pears|fig|figs|cherry|cherries|clove|cloves|sheet|sheets|drop|drops)[^)]*)\)/i);
+      return match ? match[1] : null;
     }
 
-    function syncStateToUrl() {
-      try {
-        const params = new URLSearchParams();
-        if (state.query.trim()) params.set('q', state.query.trim());
-        if (state.category !== 'All') params.set('cat', state.category);
-        if (state.filterMode !== 'simple') params.set('mode', state.filterMode);
-        if (state.filterMode === 'simple' && state.goal !== 'All') params.set('goal', state.goal);
-        if (state.filterMode === 'advanced' && state.system !== 'All') params.set('sys', state.system);
-        if (state.form) params.set('form', state.form);
-        if (state.shortlistOnly) params.set('shortlist', '1');
-        if (state.shortlistIds.size > 0) params.set('shortlistIds', Array.from(state.shortlistIds).join(','));
-        if (state.activeScreens.size > 0) params.set('screens', Array.from(state.activeScreens).join(','));
-
-        const qs = params.toString();
-        const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-        window.history.replaceState(null, '', newUrl);
-      } catch (e) {}
-    }
-
-    function extractStudiedIntake(clinicalText) {
-      const text = String(clinicalText || '');
-      const parenMatches = text.match(/\(([^)]+)\)/g) || [];
-      const doseUnitRegex = /\b\d+(?:[.,–-]\d+)?\s*(?:mg|g|mcg|mL|cups?|cup|tbsp|tsp|cloves?|nuts?|sheets?|serving|servings|times\/week)\b/i;
-
-      for (const rawParen of parenMatches) {
-        const inner = rawParen.slice(1, -1).trim();
-        if (doseUnitRegex.test(inner)) {
-          return inner;
-        }
-      }
-
-      const inlineMatch = text.match(/\b\d+(?:[.,–-]\d+)?\s*(?:mg|g|mcg|mL|cups?|cup|tbsp|tsp|cloves?|nuts?|sheets?|servings?)(?:\/day|\/week|\s+daily)?/i);
-      if (inlineMatch) {
-        return inlineMatch[0].trim();
-      }
-
-      return 'Dietary / Culinary Intake';
-    }
-
-    function annotateGlossaryAndHighlight(text, query) {
+    function highlightAndAnnotate(text, searchQuery) {
       let html = escapeHtml(text);
 
-      const terms = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
-      const glossaryPattern = new RegExp(`\\b(${terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi');
-      html = html.replace(glossaryPattern, match => {
-        const key = match.toLowerCase();
-        const def = GLOSSARY[key];
-        if (!def) return match;
-        return `<span class="glossary-term" tabindex="0" data-tooltip="${escapeHtml(def)}">${match}</span>`;
-      });
-
-      const trimmed = String(query || '').trim();
-      if (trimmed.length >= 2) {
-        const escapedQ = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const parts = html.split(/(<[^>]+>)/g);
-        const qRegex = new RegExp(`(${escapedQ})`, 'gi');
-        html = parts
-          .map(part => {
-            if (part.startsWith('<')) return part;
-            return part.replace(qRegex, '<mark class="rounded bg-amber-200/90 dark:bg-amber-700/70 text-stone-900 dark:text-white px-0.5">$1</mark>');
-          })
-          .join('');
+      // Highlight search tokens
+      const tokens = normalizeText(searchQuery).split(" ").filter((t) => t.length >= 2);
+      if (tokens.length > 0) {
+        const escapedTokens = tokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        const regex = new RegExp(`(${escapedTokens.join("|")})`, "gi");
+        html = html.replace(regex, '<mark class="search-hit">$1</mark>');
       }
+
+      // Annotate glossary terms outside HTML tags
+      const termKeys = Object.keys(GLOSSARY_TERMS).sort((a, b) => b.length - a.length);
+      const termPattern = new RegExp(`\\b(${termKeys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "g");
+
+      html = html.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, textNode) => {
+        if (tag) return tag;
+        return textNode.replace(termPattern, (word) => {
+          const def = GLOSSARY_TERMS[word];
+          if (!def) return word;
+          return `<span class="glossary-term" data-tooltip="${escapeHtml(def)}">${word}</span>`;
+        });
+      });
 
       return html;
     }
 
-    function renderSourceLinks(sourceStr) {
-      const raw = String(sourceStr || '').trim();
-      if (!raw) return '';
-      const items = raw.split('|').map(u => u.trim()).filter(Boolean);
-      return items
-        .map(item => {
-          let href = item;
-          let label = 'PubMed Clinical Evidence';
-
-          if (/^https?:\/\//i.test(item)) {
-            if (item.includes('nutritionfacts.org')) label = 'NutritionFacts.org';
-            else if (item.includes('cochrane')) label = 'Cochrane Systematic Review';
-          } else {
-            label = item;
-            if (item.toLowerCase().startsWith('nutritionfacts:')) {
-              const term = item.replace(/^nutritionfacts:\s*/i, '').trim();
-              href = `https://nutritionfacts.org/?s=${encodeURIComponent(term)}`;
-            } else {
-              const term = item.replace(/^pubmed:\s*/i, '').trim();
-              href = `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(term)}`;
-            }
-          }
-
-          return `
-            <a
-              href="${escapeHtml(href)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 rounded-lg border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/80 dark:bg-emerald-950/40 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors"
-            >
-              <span>${escapeHtml(label)}</span>
-              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M4.25 5.5a.75.75 0 00-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 00.75-.75v-4a.75.75 0 011.5 0v4A2.25 2.25 0 0112.75 17h-8.5A2.25 2.25 0 012 14.75v-8.5A2.25 2.25 0 014.25 4h5a.75.75 0 010 1.5h-5z" clip-rule="evenodd" />
-                <path fill-rule="evenodd" d="M6.194 12.753a.75.75 0 001.06.053L16.5 4.44v2.81a.75.75 0 001.5 0v-4.5a.75.75 0 00-.75-.75h-4.5a.75.75 0 000 1.5h2.553l-9.056 8.194a.75.75 0 00-.053 1.06z" clip-rule="evenodd" />
-              </svg>
-            </a>
-          `;
-        })
-        .join('');
-    }
-
-    function getMatchedScreens(entry) {
-      const safetyText = `${entry.x || ''} ${entry.v || ''}`;
-      return SAFETY_SCREENS.filter(sc => state.activeScreens.has(sc.id) && sc.regex.test(safetyText));
+    function getEntryTriggeredScreens(entry) {
+      if (state.activeScreens.size === 0) return [];
+      const triggered = [];
+      for (const screenId of state.activeScreens) {
+        const scr = SAFETY_SCREENS.find((s) => s.id === screenId);
+        if (scr && scr.regex.test(`${entry.x} ${entry.n} ${entry.plain}`)) {
+          triggered.push(scr.label);
+        }
+      }
+      return triggered;
     }
 
     function getFilteredEntries() {
-      const normQuery = normalizeText(state.query);
-      const tokens = normQuery ? normQuery.split(' ') : [];
+      const normQuery = normalizeText(state.search);
+      const queryTokens = normQuery ? normQuery.split(" ") : [];
 
-      const matched = ENTRIES.filter(entry => {
-        if (state.shortlistOnly && !state.shortlistIds.has(entry.id)) {
+      return ENTRIES.filter((entry) => {
+        if (state.onlyShortlist && !state.shortlist.has(entry.id)) {
           return false;
         }
-        if (state.category !== 'All' && entry.t !== state.category) {
+        if (state.category !== "All" && entry.t !== state.category) {
           return false;
         }
-        if (state.form && entry.f !== state.form) {
-          return false;
+        if (state.healthMode === "simple" && state.selectedSimpleGoal) {
+          const goal = SIMPLE_GOALS.find((g) => g.id === state.selectedSimpleGoal);
+          if (goal && !goal.match(entry)) return false;
         }
-        if (state.filterMode === 'simple') {
-          if (state.goal !== 'All') {
-            const goalObj = SIMPLE_GOALS.find(g => g.id === state.goal);
-            if (goalObj) {
-              const systemMatch = goalObj.systems && goalObj.systems.includes(entry.s);
-              const textBlob = `${entry.plain} ${entry.k} ${entry.p}`.toLowerCase();
-              const kwMatch = goalObj.keywords.some(kw => textBlob.includes(kw));
-              if (!systemMatch && !kwMatch) return false;
-            }
-          }
-        } else {
-          if (state.system !== 'All' && entry.s !== state.system) {
-            return false;
-          }
+        if (state.healthMode === "advanced" && state.selectedSystem) {
+          if (entry.s !== state.selectedSystem) return false;
         }
-        if (tokens.length > 0) {
-          const haystack = normalizeText(
-            `${entry.n} ${entry.b} ${entry.t} ${entry.f} ${entry.s} ${entry.plain} ${entry.k} ${entry.p} ${entry.x} ${entry.v}`
-          );
-          for (const tok of tokens) {
+        if (queryTokens.length > 0) {
+          const haystack = normalizeText(`${entry.n} ${entry.b} ${entry.t} ${entry.f} ${entry.s} ${entry.plain} ${entry.k} ${entry.p} ${entry.x} ${entry.v}`);
+          for (const tok of queryTokens) {
             if (!haystack.includes(tok)) return false;
           }
         }
         return true;
-      });
-
-      if (tokens.length === 0) {
-        return matched.slice().sort((a, b) => a.n.localeCompare(b.n));
-      }
-
-      return matched
-        .map(entry => {
-          const normName = normalizeText(entry.n);
-          const normBotanical = normalizeText(entry.b);
-          const normSummary = normalizeText(entry.plain);
-          let score = 0;
-          if (normName === normQuery) score += 100;
-          else if (normName.startsWith(normQuery)) score += 60;
-          else if (normName.includes(normQuery)) score += 40;
-          if (normBotanical.includes(normQuery)) score += 30;
-          if (normSummary.includes(normQuery)) score += 15;
-          for (const tok of tokens) {
-            if (normName.includes(tok)) score += 12;
-            if (normSummary.includes(tok)) score += 5;
-          }
-          return { entry, score };
-        })
-        .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.entry.n.localeCompare(b.entry.n)))
-        .map(item => item.entry);
+      }).sort((a, b) => ALPHA_COLLATOR.compare(a.n, b.n));
     }
 
-    function renderCategoryTabs() {
-      const container = document.getElementById('category-tabs');
-      container.innerHTML = CATEGORIES.map(cat => {
-        const isActive = state.category === cat;
+    function syncUrlParams() {
+      try {
+        const url = new URL(window.location.href);
+        if (state.search) url.searchParams.set("q", state.search);
+        else url.searchParams.delete("q");
+
+        if (state.category !== "All") url.searchParams.set("cat", state.category);
+        else url.searchParams.delete("cat");
+
+        if (state.selectedSimpleGoal) url.searchParams.set("goal", state.selectedSimpleGoal);
+        else url.searchParams.delete("goal");
+
+        if (state.selectedSystem) url.searchParams.set("sys", state.selectedSystem);
+        else url.searchParams.delete("sys");
+
+        if (state.onlyShortlist) url.searchParams.set("saved", "1");
+        else url.searchParams.delete("saved");
+
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {}
+    }
+
+    function loadUrlParams() {
+      try {
+        const url = new URL(window.location.href);
+        const q = url.searchParams.get("q");
+        const cat = url.searchParams.get("cat");
+        const goal = url.searchParams.get("goal");
+        const sys = url.searchParams.get("sys");
+        const saved = url.searchParams.get("saved");
+
+        if (q) state.search = q;
+        if (cat && CATEGORIES.includes(cat)) {
+          state.category = cat;
+          state.openSections.category = true;
+        }
+        if (goal && SIMPLE_GOALS.some((g) => g.id === goal)) {
+          state.healthMode = "simple";
+          state.selectedSimpleGoal = goal;
+          state.openSections.health = true;
+        }
+        if (sys && SYSTEMS.includes(sys)) {
+          state.healthMode = "advanced";
+          state.selectedSystem = sys;
+          state.openSections.health = true;
+        }
+        if (saved === "1") {
+          state.onlyShortlist = true;
+        }
+      } catch (e) {}
+    }
+
+    function renderFilterControls() {
+      // Section drawer visibility
+      const drawer = document.getElementById("filter-drawer");
+      const anyOpen = state.openSections.category || state.openSections.health || state.openSections.safety;
+      drawer.classList.toggle("hidden", !anyOpen);
+
+      ["category", "health", "safety"].forEach((sec) => {
+        const panel = document.getElementById(`section-panel-${sec}`);
+        const chevron = document.getElementById(`section-chevron-${sec}`);
+        const btn = document.querySelector(`[data-toggle-section="${sec}"]`);
+        const isOpen = state.openSections[sec];
+        panel.classList.toggle("hidden", !isOpen);
+        chevron.classList.toggle("rotate-180", isOpen);
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // Badges on section toggle buttons
+      const catBadge = document.getElementById("section-badge-category");
+      if (state.category !== "All") {
+        catBadge.textContent = state.category;
+        catBadge.classList.remove("hidden");
+      } else {
+        catBadge.classList.add("hidden");
+      }
+
+      const healthBadge = document.getElementById("section-badge-health");
+      const activeHealthLabel = state.healthMode === "simple"
+        ? SIMPLE_GOALS.find((g) => g.id === state.selectedSimpleGoal)?.label
+        : state.selectedSystem;
+      if (activeHealthLabel) {
+        healthBadge.textContent = activeHealthLabel;
+        healthBadge.classList.remove("hidden");
+      } else {
+        healthBadge.classList.add("hidden");
+      }
+
+      const safetyBadge = document.getElementById("section-badge-safety");
+      if (state.activeScreens.size > 0) {
+        safetyBadge.textContent = String(state.activeScreens.size);
+        safetyBadge.classList.remove("hidden");
+      } else {
+        safetyBadge.classList.add("hidden");
+      }
+
+      // Category Tabs
+      const catContainer = document.getElementById("category-tabs");
+      catContainer.innerHTML = CATEGORIES.map((cat) => {
+        const count = cat === "All" ? ENTRIES.length : ENTRIES.filter((e) => e.t === cat).length;
+        const active = state.category === cat;
         return `
           <button
             type="button"
             data-category="${escapeHtml(cat)}"
-            class="rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none ${
-              isActive
-                ? 'bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 shadow-2xs'
-                : 'bg-white dark:bg-stone-800/90 text-stone-600 dark:text-stone-300 border border-stone-200/90 dark:border-stone-700 hover:border-stone-400 dark:hover:border-stone-500'
+            class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+              active
+                ? "bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900 shadow-2xs"
+                : "bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-stone-400"
             }"
           >
-            ${escapeHtml(cat)}
+            <span>${escapeHtml(cat)}</span>
+            <span class="text-[10px] opacity-75 tabular-nums">${count}</span>
           </button>
         `;
-      }).join('');
-    }
+      }).join("");
 
-    function renderSystemChips() {
-      const container = document.getElementById('system-chips');
-      const simpleBtn = document.getElementById('mode-simple-btn');
-      const advancedBtn = document.getElementById('mode-advanced-btn');
+      // Health Focus Mode Buttons
+      const simpleBtn = document.getElementById("mode-simple-btn");
+      const advBtn = document.getElementById("mode-advanced-btn");
+      if (state.healthMode === "simple") {
+        simpleBtn.className = "rounded-md px-2 py-0.5 bg-emerald-600 text-white transition-colors";
+        advBtn.className = "rounded-md px-2 py-0.5 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors";
+      } else {
+        advBtn.className = "rounded-md px-2 py-0.5 bg-emerald-600 text-white transition-colors";
+        simpleBtn.className = "rounded-md px-2 py-0.5 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors";
+      }
 
-      if (state.filterMode === 'simple') {
-        simpleBtn.className = 'rounded-md px-2 py-0.5 bg-emerald-600 text-white transition-colors';
-        advancedBtn.className = 'rounded-md px-2 py-0.5 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors';
-        container.innerHTML = SIMPLE_GOALS.map(g => {
-          const isActive = state.goal === g.id;
+      // Health Chips
+      const sysContainer = document.getElementById("system-chips");
+      if (state.healthMode === "simple") {
+        sysContainer.innerHTML = SIMPLE_GOALS.map((g) => {
+          const active = state.selectedSimpleGoal === g.id;
           return `
             <button
               type="button"
-              data-goal="${escapeHtml(g.id)}"
-              class="rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none ${
-                isActive
-                  ? 'bg-emerald-600 text-white shadow-2xs'
-                  : 'bg-white/90 dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-emerald-200/80 dark:border-emerald-800/70 hover:border-emerald-400 dark:hover:border-emerald-600'
+              data-simple-goal="${g.id}"
+              class="rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                active
+                  ? "bg-emerald-600 text-white shadow-2xs"
+                  : "bg-white dark:bg-stone-900 text-emerald-950 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/80 hover:border-emerald-400"
               }"
             >
               ${escapeHtml(g.label)}
             </button>
           `;
-        }).join('');
+        }).join("");
       } else {
-        advancedBtn.className = 'rounded-md px-2 py-0.5 bg-emerald-600 text-white transition-colors';
-        simpleBtn.className = 'rounded-md px-2 py-0.5 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors';
-        container.innerHTML = SYSTEMS.map(sys => {
-          const isActive = state.system === sys;
+        sysContainer.innerHTML = SYSTEMS.map((sys) => {
+          const active = state.selectedSystem === sys;
           return `
             <button
               type="button"
               data-system="${escapeHtml(sys)}"
-              class="rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none ${
-                isActive
-                  ? 'bg-emerald-600 text-white shadow-2xs'
-                  : 'bg-white/90 dark:bg-stone-900 text-stone-700 dark:text-stone-300 border border-emerald-200/80 dark:border-emerald-800/70 hover:border-emerald-400 dark:hover:border-emerald-600'
+              class="rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                active
+                  ? "bg-emerald-600 text-white shadow-2xs"
+                  : "bg-white dark:bg-stone-900 text-emerald-950 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/80 hover:border-emerald-400"
               }"
             >
               ${escapeHtml(sys)}
             </button>
           `;
-        }).join('');
+        }).join("");
       }
-    }
 
-    function renderSafetyScreenPills() {
-      const container = document.getElementById('safety-screen-pills');
-      container.innerHTML = SAFETY_SCREENS.map(sc => {
-        const isActive = state.activeScreens.has(sc.id);
+      // Safety Screen Pills
+      const screenContainer = document.getElementById("safety-screen-pills");
+      screenContainer.innerHTML = SAFETY_SCREENS.map((scr) => {
+        const active = state.activeScreens.has(scr.id);
         return `
           <button
             type="button"
-            data-screen="${escapeHtml(sc.id)}"
-            aria-pressed="${isActive ? 'true' : 'false'}"
-            class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus:outline-none ${
-              isActive
-                ? 'bg-rose-600 text-white shadow-2xs'
-                : 'bg-white/90 dark:bg-stone-900 text-rose-900 dark:text-rose-200 border border-rose-200/90 dark:border-rose-800/70 hover:border-rose-400 dark:hover:border-rose-600'
+            data-screen="${scr.id}"
+            class="rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+              active
+                ? "bg-rose-600 text-white shadow-2xs"
+                : "bg-white dark:bg-stone-900 text-rose-950 dark:text-rose-200 border border-rose-200 dark:border-rose-800/80 hover:border-rose-400"
             }"
           >
-            ${isActive ? '<span class="font-bold">✓</span>' : ''}
-            <span>${escapeHtml(sc.label)}</span>
+            ${escapeHtml(scr.label)}
           </button>
         `;
-      }).join('');
-    }
+      }).join("");
 
-    function updateFilterDrawerUI() {
-      const drawer = document.getElementById('filter-drawer');
-      const anySectionOpen =
-        state.openSections.category || state.openSections.health || state.openSections.safety;
+      // Shortlist Header Controls
+      const shortlistBadge = document.getElementById("shortlist-count-badge");
+      shortlistBadge.textContent = String(state.shortlist.size);
 
-      if (drawer) {
-        drawer.classList.toggle('hidden', !anySectionOpen);
+      const shortlistFilterBtn = document.getElementById("shortlist-filter-btn");
+      shortlistFilterBtn.setAttribute("aria-pressed", String(state.onlyShortlist));
+      if (state.onlyShortlist) {
+        shortlistFilterBtn.classList.add("ring-2", "ring-amber-400", "bg-amber-100", "dark:bg-amber-900/70");
+      } else {
+        shortlistFilterBtn.classList.remove("ring-2", "ring-amber-400", "bg-amber-100", "dark:bg-amber-900/70");
       }
 
-      ['category', 'health', 'safety'].forEach(sec => {
-        const isOpen = !!state.openSections[sec];
-        const panel = document.getElementById(`section-panel-${sec}`);
-        const btn = document.querySelector(`[data-toggle-section="${sec}"]`);
-        const chevron = document.getElementById(`section-chevron-${sec}`);
+      const copyShortlistBtn = document.getElementById("copy-shortlist-btn");
+      copyShortlistBtn.classList.toggle("hidden", state.shortlist.size === 0);
 
-        if (panel) panel.classList.toggle('hidden', !isOpen);
-        if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (chevron) chevron.classList.toggle('rotate-180', isOpen);
-      });
+      // Search & Reset visibility
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      clearSearchBtn.classList.toggle("hidden", !state.search);
 
-      const catBadge = document.getElementById('section-badge-category');
-      if (catBadge) {
-        if (state.category !== 'All') {
-          catBadge.textContent = state.category;
-          catBadge.classList.remove('hidden');
-        } else {
-          catBadge.classList.add('hidden');
-        }
-      }
+      const hasFilters = Boolean(
+        state.search ||
+        state.category !== "All" ||
+        state.selectedSimpleGoal ||
+        state.selectedSystem ||
+        state.activeScreens.size > 0 ||
+        state.onlyShortlist
+      );
+      document.getElementById("clear-filters-btn").classList.toggle("hidden", !hasFilters);
 
-      const healthBadge = document.getElementById('section-badge-health');
-      if (healthBadge) {
-        if (state.filterMode === 'simple' && state.goal !== 'All') {
-          const goalLabel = SIMPLE_GOALS.find(g => g.id === state.goal)?.label || state.goal;
-          healthBadge.textContent = goalLabel;
-          healthBadge.classList.remove('hidden');
-        } else if (state.filterMode === 'advanced' && state.system !== 'All') {
-          healthBadge.textContent = state.system;
-          healthBadge.classList.remove('hidden');
-        } else {
-          healthBadge.classList.add('hidden');
-        }
-      }
-
-      const safetyBadge = document.getElementById('section-badge-safety');
-      if (safetyBadge) {
-        if (state.activeScreens.size > 0) {
-          safetyBadge.textContent = String(state.activeScreens.size);
-          safetyBadge.classList.remove('hidden');
-        } else {
-          safetyBadge.classList.add('hidden');
-        }
+      // Active Safety Screen Banner
+      const banner = document.getElementById("active-screen-banner");
+      if (state.activeScreens.size > 0) {
+        const names = [...state.activeScreens]
+          .map((id) => SAFETY_SCREENS.find((s) => s.id === id)?.label)
+          .filter(Boolean)
+          .join(", ");
+        document.getElementById("active-screen-summary").textContent =
+          `Active safety screen (${names}): Matching cautions are highlighted in red below.`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
       }
     }
 
-    function renderCard(entry) {
-      const isExpanded = state.expandedIds.has(entry.id);
-      const isShortlisted = state.shortlistIds.has(entry.id);
-      const matchedScreens = getMatchedScreens(entry);
-      const hasScreenFlag = matchedScreens.length > 0;
-      const isTier1 = entry.e.startsWith('Tier 1');
+    function renderCards() {
+      const filtered = getFilteredEntries();
+      const cardsList = document.getElementById("cards-list");
+      const emptyState = document.getElementById("empty-state");
+      const resultsCount = document.getElementById("results-count");
 
-      const nameHtml = annotateGlossaryAndHighlight(entry.n, state.query);
-      const botanicalHtml = annotateGlossaryAndHighlight(entry.b, state.query);
-      const plainHtml = annotateGlossaryAndHighlight(entry.plain, state.query);
-      const clinicalHtml = annotateGlossaryAndHighlight(entry.k, state.query);
-      const mechHtml = annotateGlossaryAndHighlight(entry.p, state.query);
-      const safetyHtml = annotateGlossaryAndHighlight(entry.x, state.query);
-      const vapeHtml = entry.v ? annotateGlossaryAndHighlight(entry.v, state.query) : '';
-      const studiedIntake = extractStudiedIntake(entry.k);
+      resultsCount.textContent = `Showing ${filtered.length} of ${ENTRIES.length} entries`;
 
-      const evidenceTooltip = isTier1
-        ? 'Tier 1: Supported by multiple human randomized controlled trials (RCTs) or systematic reviews.'
-        : 'Tier 2: Supported by smaller human clinical trials, pilot RCTs, or traditional clinical monographs.';
+      // Update Expand All button text
+      const expandAllBtn = document.getElementById("expand-all-btn");
+      const allVisibleExpanded = filtered.length > 0 && filtered.every((e) => state.expandedIds.has(e.id));
+      expandAllBtn.textContent = allVisibleExpanded ? "Collapse all" : "Expand all";
 
-      const cardBorderClasses = hasScreenFlag
-        ? 'border-rose-400 dark:border-rose-600 ring-1 ring-rose-400/40 dark:ring-rose-500/30 bg-rose-50/35 dark:bg-rose-950/20'
-        : isShortlisted
-        ? 'border-amber-300 dark:border-amber-700/80 bg-white dark:bg-stone-900'
-        : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900';
+      if (filtered.length === 0) {
+        cardsList.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
 
-      return `
-        <article
-          data-entry-id="${escapeHtml(entry.id)}"
-          class="rounded-2xl border ${cardBorderClasses} shadow-2xs transition-all duration-150 overflow-hidden"
-        >
-          <!-- Card Header / Summary -->
-          <div class="p-3.5 sm:p-5">
-            <div class="flex items-start justify-between gap-2.5 sm:gap-3">
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  <h2 class="text-[15px] sm:text-base font-bold text-stone-900 dark:text-stone-50 leading-snug">
-                    ${nameHtml}
-                  </h2>
-                  <span class="text-xs italic text-stone-500 dark:text-stone-400">
-                    ${botanicalHtml}
-                  </span>
+      cardsList.innerHTML = filtered.map((entry) => {
+        const isExpanded = state.expandedIds.has(entry.id);
+        const isSaved = state.shortlist.has(entry.id);
+        const triggeredScreens = getEntryTriggeredScreens(entry);
+        const hasSafetyHit = triggeredScreens.length > 0;
+        const catBadgeClass = CATEGORY_COLORS[entry.t] || "bg-stone-100 text-stone-800 border-stone-200";
+        const isTier1 = entry.e.startsWith("Tier 1");
+        const studiedIntake = extractStudiedIntake(entry);
+        const pubmedUrl = entry.l;
+        const nfUrl = `https://nutritionfacts.org/?s=${encodeURIComponent(entry.n.split("(")[0].trim())}`;
+        const cochraneUrl = `https://www.cochranelibrary.com/search?q=${encodeURIComponent(entry.b.split("/")[0].trim())}`;
+
+        return `
+          <article
+            id="card-${entry.id}"
+            class="rounded-2xl border transition-all bg-white dark:bg-stone-900 shadow-2xs ${
+              hasSafetyHit
+                ? "border-rose-400 dark:border-rose-700 ring-1 ring-rose-500/20"
+                : "border-stone-200/90 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700"
+            }"
+          >
+            <!-- Card Summary Header -->
+            <div class="p-4 sm:p-5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                    <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${catBadgeClass}">
+                      ${escapeHtml(entry.t)}
+                    </span>
+                    <button
+                      type="button"
+                      data-form-filter="${escapeHtml(entry.f)}"
+                      title="Filter search by form: ${escapeHtml(entry.f)}"
+                      class="inline-flex items-center rounded-full border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/90 px-2.5 py-0.5 text-[11px] font-medium text-stone-600 dark:text-stone-300 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+                    >
+                      ${escapeHtml(entry.f)}
+                    </button>
+                    <span
+                      data-tooltip="${escapeHtml(TIER_DEFINITIONS[entry.e] || entry.e)}"
+                      class="cursor-help inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        isTier1
+                          ? "bg-emerald-50 text-emerald-800 border border-emerald-200/90 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-800/70"
+                          : "bg-sky-50 text-sky-800 border border-sky-200/90 dark:bg-sky-950/50 dark:text-sky-200 dark:border-sky-800/70"
+                      }"
+                    >
+                      ${escapeHtml(entry.e)}
+                    </span>
+                    ${
+                      studiedIntake
+                        ? `<span class="inline-flex items-center rounded-full bg-stone-100 dark:bg-stone-800 px-2.5 py-0.5 text-[11px] font-medium text-stone-700 dark:text-stone-300">
+                            Studied: ${escapeHtml(studiedIntake)}
+                          </span>`
+                        : ""
+                    }
+                    ${
+                      entry.v
+                        ? `<span class="inline-flex items-center rounded-full bg-purple-50 dark:bg-purple-950/50 border border-purple-200/80 dark:border-purple-800/70 px-2.5 py-0.5 text-[11px] font-medium text-purple-800 dark:text-purple-200">
+                            Vaporizable
+                          </span>`
+                        : ""
+                    }
+                  </div>
+
+                  <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <h2 class="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50 leading-snug">
+                      ${highlightAndAnnotate(entry.n, state.search)}
+                    </h2>
+                    <span class="text-xs italic text-stone-500 dark:text-stone-400">
+                      ${highlightAndAnnotate(entry.b, state.search)}
+                    </span>
+                  </div>
+
+                  <p class="mt-1.5 text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
+                    ${highlightAndAnnotate(entry.plain, state.search)}
+                  </p>
+
+                  ${
+                    hasSafetyHit
+                      ? `<div class="mt-2.5 rounded-xl border border-rose-200 dark:border-rose-800/80 bg-rose-50 dark:bg-rose-950/50 px-3 py-2 text-xs text-rose-900 dark:text-rose-200">
+                          <span class="font-bold">Safety Screen Match (${escapeHtml(triggeredScreens.join(", "))}):</span>
+                          ${highlightAndAnnotate(entry.x, state.search)}
+                        </div>`
+                      : ""
+                  }
                 </div>
 
-                <!-- Metadata Badges -->
-                <div class="mt-2 flex flex-wrap items-center gap-1.5">
-                  <span class="inline-flex items-center rounded-md bg-stone-100 dark:bg-stone-800 px-2 py-0.5 text-[11px] font-medium text-stone-700 dark:text-stone-300">
-                    ${escapeHtml(entry.t)}
-                  </span>
+                <!-- Action Controls -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-save-id="${entry.id}"
+                    aria-pressed="${isSaved}"
+                    title="${isSaved ? "Remove from My Shortlist" : "Save to My Shortlist"}"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-xl border transition-colors ${
+                      isSaved
+                        ? "border-amber-300 bg-amber-50 text-amber-500 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-400"
+                        : "border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-400 hover:text-amber-500 hover:border-amber-300"
+                    }"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clip-rule="evenodd" />
+                    </svg>
+                  </button>
 
                   <button
                     type="button"
-                    data-filter-form="${escapeHtml(entry.f)}"
-                    title="Filter by form: ${escapeHtml(entry.f)}"
-                    class="inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${
-                      state.form === entry.f
-                        ? 'border-stone-800 dark:border-stone-200 bg-stone-800 dark:bg-stone-200 text-white dark:text-stone-900'
-                        : 'border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-600 dark:text-stone-300 hover:border-stone-400'
-                    }"
+                    data-expand-id="${entry.id}"
+                    aria-expanded="${isExpanded}"
+                    class="inline-flex items-center gap-1 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 px-3 py-1.5 text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-700 transition-colors"
                   >
-                    ${escapeHtml(entry.f)}
+                    <span>${isExpanded ? "Less" : "Details"}</span>
+                    <svg class="h-3.5 w-3.5 transition-transform duration-150 ${isExpanded ? "rotate-180" : ""}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                    </svg>
                   </button>
-
-                  <span class="inline-flex items-center rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:text-emerald-300">
-                    ${escapeHtml(entry.s)}
-                  </span>
-
-                  <span
-                    tabindex="0"
-                    data-tooltip="${escapeHtml(evidenceTooltip)}"
-                    class="cursor-help inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold ${
-                      isTier1
-                        ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/70'
-                        : 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70'
-                    }"
-                  >
-                    ${escapeHtml(entry.e)}
-                  </span>
-
-                  ${
-                    entry.v
-                      ? `<span class="inline-flex items-center gap-1 rounded-md bg-violet-50 dark:bg-violet-950/60 border border-violet-200/80 dark:border-violet-800/70 px-2 py-0.5 text-[11px] font-medium text-violet-800 dark:text-violet-300">
-                          <span>Vaporizable</span>
-                        </span>`
-                      : ''
-                  }
-
-                  ${matchedScreens
-                    .map(
-                      sc => `
-                        <span class="inline-flex items-center gap-1 rounded-md bg-rose-600 text-white px-2 py-0.5 text-[11px] font-bold shadow-2xs">
-                          <span>⚠ ${escapeHtml(sc.badge)}</span>
-                        </span>
-                      `
-                    )
-                    .join('')}
                 </div>
-              </div>
-
-              <!-- Action Buttons: Shortlist Star & Expand Toggle -->
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  data-shortlist-id="${escapeHtml(entry.id)}"
-                  aria-pressed="${isShortlisted ? 'true' : 'false'}"
-                  title="${isShortlisted ? 'Remove from My Shortlist' : 'Save to My Shortlist'}"
-                  class="inline-flex h-8 w-8 items-center justify-center rounded-xl border transition-colors focus:outline-none ${
-                    isShortlisted
-                      ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/60 text-amber-500'
-                      : 'border-stone-200 dark:border-stone-700 bg-stone-50/70 dark:bg-stone-800/70 text-stone-400 hover:text-amber-500 hover:border-amber-300'
-                  }"
-                >
-                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="${isShortlisted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" />
-                  </svg>
-                </button>
-
-                <button
-                  type="button"
-                  data-toggle-id="${escapeHtml(entry.id)}"
-                  aria-expanded="${isExpanded ? 'true' : 'false'}"
-                  class="inline-flex items-center gap-1 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50/80 dark:bg-stone-800/80 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors focus:outline-none"
-                >
-                  <span>${isExpanded ? 'Less' : 'Details'}</span>
-                  <svg class="h-3.5 w-3.5 transition-transform duration-150 ${isExpanded ? 'rotate-180' : ''}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                  </svg>
-                </button>
               </div>
             </div>
 
-            <!-- Plain-English Summary -->
-            <p class="mt-2.5 text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
-              ${plainHtml}
-            </p>
-          </div>
-
-          <!-- Expanded Clinical Details -->
-          ${
-            isExpanded
-              ? `
-                <div class="border-t border-stone-200/80 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-950/50 px-3.5 sm:px-5 py-4 space-y-3.5 text-xs sm:text-[13px]">
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <div class="rounded-xl border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5">
-                      <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="font-bold uppercase tracking-wider text-[11px] text-emerald-800 dark:text-emerald-300">
-                          Human Clinical Evidence
-                        </span>
-                        <span class="rounded-md bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
-                          Studied: ${escapeHtml(studiedIntake)}
-                        </span>
-                      </div>
-                      <p class="text-stone-700 dark:text-stone-300 leading-relaxed">${clinicalHtml}</p>
-                    </div>
-
-                    <div class="rounded-xl border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5">
-                      <div class="font-bold uppercase tracking-wider text-[11px] text-sky-800 dark:text-sky-300 mb-1.5">
-                        How It Works (Mechanisms)
-                      </div>
-                      <p class="text-stone-700 dark:text-stone-300 leading-relaxed">${mechHtml}</p>
-                    </div>
-                  </div>
-
-                  ${
-                    entry.v
-                      ? `
-                        <div class="rounded-xl border border-violet-200/80 dark:border-violet-800/70 bg-violet-50/60 dark:bg-violet-950/30 p-3.5">
-                          <div class="font-bold uppercase tracking-wider text-[11px] text-violet-900 dark:text-violet-300 mb-1">
-                            Dry-Herb Vaporization &amp; Thermal Profile
-                          </div>
-                          <p class="text-violet-950 dark:text-violet-200 leading-relaxed">${vapeHtml}</p>
+            <!-- Expanded Clinical Evidence Drawer -->
+            ${
+              isExpanded
+                ? `<div class="border-t border-stone-200/80 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-950/50 px-4 sm:px-5 py-4 rounded-b-2xl space-y-3 text-xs sm:text-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div class="rounded-xl border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">
+                          Human Clinical Evidence &amp; Studied Dosing
                         </div>
-                      `
-                      : ''
-                  }
+                        <p class="text-stone-700 dark:text-stone-200 leading-relaxed text-xs">
+                          ${highlightAndAnnotate(entry.k, state.search)}
+                        </p>
+                      </div>
 
-                  <div class="rounded-xl border ${
-                    hasScreenFlag
-                      ? 'border-rose-400 dark:border-rose-600 bg-rose-100/80 dark:bg-rose-950/60'
-                      : 'border-amber-200/90 dark:border-amber-800/70 bg-amber-50/60 dark:bg-amber-950/25'
-                  } p-3.5">
-                    <div class="font-bold uppercase tracking-wider text-[11px] ${
-                      hasScreenFlag ? 'text-rose-900 dark:text-rose-200' : 'text-amber-900 dark:text-amber-300'
-                    } mb-1">
-                      Safety, Contraindications &amp; Drug Interactions
+                      <div class="rounded-xl border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-1">
+                          Pharmacology &amp; Mechanism of Action
+                        </div>
+                        <p class="text-stone-700 dark:text-stone-200 leading-relaxed text-xs">
+                          ${highlightAndAnnotate(entry.p, state.search)}
+                        </p>
+                      </div>
                     </div>
-                    <p class="${
-                      hasScreenFlag ? 'text-rose-950 dark:text-rose-100 font-medium' : 'text-stone-700 dark:text-stone-300'
-                    } leading-relaxed">${safetyHtml}</p>
-                  </div>
 
-                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                      ${renderSourceLinks(entry.l)}
+                    <div class="rounded-xl border p-3 ${
+                      hasSafetyHit
+                        ? "border-rose-300 dark:border-rose-800 bg-rose-50/90 dark:bg-rose-950/40"
+                        : "border-amber-200/80 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20"
+                    }">
+                      <div class="text-[11px] font-bold uppercase tracking-wider ${
+                        hasSafetyHit ? "text-rose-700 dark:text-rose-300" : "text-amber-800 dark:text-amber-300"
+                      } mb-1">
+                        Safety, Contraindications &amp; Drug Interactions
+                      </div>
+                      <p class="text-stone-800 dark:text-stone-200 leading-relaxed text-xs">
+                        ${highlightAndAnnotate(entry.x, state.search)}
+                      </p>
                     </div>
-                    <button
-                      type="button"
-                      data-copy-id="${escapeHtml(entry.id)}"
-                      class="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-2.5 py-1 text-xs font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
-                    >
-                      <svg class="h-3.5 w-3.5 opacity-75" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z" />
-                        <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z" />
-                      </svg>
-                      <span>Copy summary</span>
-                    </button>
-                  </div>
-                </div>
-              `
-              : ''
-          }
-        </article>
-      `;
+
+                    ${
+                      entry.v
+                        ? `<div class="rounded-xl border border-purple-200/80 dark:border-purple-900/60 bg-purple-50/60 dark:bg-purple-950/25 p-3">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-purple-800 dark:text-purple-300 mb-1">
+                              Dry-Herb Vaporization &amp; Inhalation Profile
+                            </div>
+                            <p class="text-stone-800 dark:text-stone-200 leading-relaxed text-xs">
+                              ${highlightAndAnnotate(entry.v, state.search)}
+                            </p>
+                          </div>`
+                        : ""
+                    }
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                      <span class="text-stone-500 dark:text-stone-400">
+                        Primary Body System: <strong class="text-stone-700 dark:text-stone-200">${escapeHtml(entry.s)}</strong>
+                      </span>
+
+                      <div class="flex flex-wrap items-center gap-2">
+                        <a
+                          href="${pubmedUrl}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 px-2.5 py-1 font-semibold text-stone-700 dark:text-stone-200 hover:border-emerald-500 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+                        >
+                          PubMed Trials ↗
+                        </a>
+                        <a
+                          href="${cochraneUrl}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 px-2.5 py-1 font-semibold text-stone-700 dark:text-stone-200 hover:border-emerald-500 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+                        >
+                          Cochrane Reviews ↗
+                        </a>
+                        <a
+                          href="${nfUrl}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 px-2.5 py-1 font-semibold text-stone-700 dark:text-stone-200 hover:border-emerald-500 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+                        >
+                          NutritionFacts ↗
+                        </a>
+                      </div>
+                    </div>
+                  </div>`
+                : ""
+            }
+          </article>
+        `;
+      }).join("");
     }
 
-    function syncControls(filtered) {
-      const countEl = document.getElementById('results-count');
-      const clearSearchBtn = document.getElementById('clear-search-btn');
-      const clearFiltersBtn = document.getElementById('clear-filters-btn');
-      const shortlistBtn = document.getElementById('shortlist-filter-btn');
-      const shortlistBadge = document.getElementById('shortlist-count-badge');
-      const copyShortlistBtn = document.getElementById('copy-shortlist-btn');
-      const expandAllBtn = document.getElementById('expand-all-btn');
-      const screenBanner = document.getElementById('active-screen-banner');
-      const screenSummary = document.getElementById('active-screen-summary');
-
-      countEl.textContent = `${filtered.length} of ${ENTRIES.length}`;
-
-      clearSearchBtn.classList.toggle('hidden', !state.query.trim());
-
-      const hasAnyFilter =
-        state.category !== 'All' ||
-        (state.filterMode === 'simple' && state.goal !== 'All') ||
-        (state.filterMode === 'advanced' && state.system !== 'All') ||
-        state.form !== '' ||
-        state.query.trim() !== '' ||
-        state.shortlistOnly ||
-        state.activeScreens.size > 0;
-
-      clearFiltersBtn.classList.toggle('hidden', !hasAnyFilter);
-      updateFilterDrawerUI();
-
-      shortlistBadge.textContent = String(state.shortlistIds.size);
-      shortlistBtn.setAttribute('aria-pressed', state.shortlistOnly ? 'true' : 'false');
-      if (state.shortlistOnly) {
-        shortlistBtn.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-500 bg-amber-500 px-2.5 py-1 text-[11px] font-semibold text-white shadow-2xs transition-colors focus:outline-none';
-      } else {
-        shortlistBtn.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-300/90 dark:border-amber-700/80 bg-amber-50/90 dark:bg-amber-950/50 px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors focus:outline-none';
-      }
-
-      copyShortlistBtn.classList.toggle('hidden', state.shortlistIds.size === 0);
-
-      const allVisibleExpanded = filtered.length > 0 && filtered.every(e => state.expandedIds.has(e.id));
-      expandAllBtn.textContent = allVisibleExpanded ? 'Collapse all' : 'Expand all';
-
-      if (state.activeScreens.size > 0) {
-        const flaggedCount = filtered.filter(e => getMatchedScreens(e).length > 0).length;
-        const labels = Array.from(state.activeScreens)
-          .map(id => SAFETY_SCREENS.find(s => s.id === id)?.label || id)
-          .join(', ');
-        screenSummary.textContent = `Safety Screen active (${labels}): highlighting ${flaggedCount} matching ${flaggedCount === 1 ? 'entry' : 'entries'} in red without hiding results.`;
-        screenBanner.classList.remove('hidden');
-      } else {
-        screenBanner.classList.add('hidden');
-      }
-    }
-
-    function renderResults() {
-      const filtered = getFilteredEntries();
-      const cardsList = document.getElementById('cards-list');
-      const emptyState = document.getElementById('empty-state');
-
-      syncControls(filtered);
-      syncStateToUrl();
-
-      if (filtered.length === 0) {
-        cardsList.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      cardsList.innerHTML = filtered.map(renderCard).join('');
-    }
-
-    function toggleCard(entryId) {
-      if (state.expandedIds.has(entryId)) {
-        state.expandedIds.delete(entryId);
-      } else {
-        state.expandedIds.add(entryId);
-      }
-      renderResults();
-    }
-
-    function formatEntrySummaryText(entry) {
-      const lines = [
-        `${entry.n} (${entry.b}) — ${entry.e}`,
-        `Category: ${entry.t} | Form: ${entry.f} | Primary Focus: ${entry.s}`,
-        `Summary: ${entry.plain}`,
-        `Clinical Evidence: ${entry.k}`,
-        `Mechanism: ${entry.p}`,
-        `Safety & Interactions: ${entry.x}`
-      ];
-      if (entry.v) lines.push(`Vaporization: ${entry.v}`);
-      return lines.join('\n');
-    }
-
-    function copyTextToClipboard(text, btnEl, successLabel) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        if (btnEl) {
-          const origHtml = btnEl.innerHTML;
-          btnEl.textContent = successLabel || 'Copied!';
-          setTimeout(() => {
-            btnEl.innerHTML = origHtml;
-          }, 1600);
-        }
-      } catch (e) {}
-      document.body.removeChild(textarea);
-    }
-
-    function copyEntrySummary(entryId, btnEl) {
-      const entry = ENTRIES.find(e => e.id === entryId);
-      if (!entry) return;
-      copyTextToClipboard(formatEntrySummaryText(entry), btnEl, 'Copied!');
-    }
-
-    function copyShortlistSummaries(btnEl) {
-      const savedEntries = ENTRIES.filter(e => state.shortlistIds.has(e.id));
-      if (savedEntries.length === 0) return;
-      const combined = savedEntries.map(formatEntrySummaryText).join('\n\n----------------------------------------\n\n');
-      copyTextToClipboard(combined, btnEl, `Copied ${savedEntries.length}!`);
+    function renderAll() {
+      renderFilterControls();
+      renderCards();
+      syncUrlParams();
     }
 
     function resetAllFilters() {
-      state.category = 'All';
-      state.goal = 'All';
-      state.system = 'All';
-      state.form = '';
-      state.query = '';
-      state.shortlistOnly = false;
+      state.search = "";
+      state.category = "All";
+      state.selectedSimpleGoal = null;
+      state.selectedSystem = null;
       state.activeScreens.clear();
-      const searchInput = document.getElementById('search-input');
-      if (searchInput) searchInput.value = '';
-      renderCategoryTabs();
-      renderSystemChips();
-      renderSafetyScreenPills();
-      renderResults();
+      state.onlyShortlist = false;
+      document.getElementById("search-input").value = "";
+      renderAll();
     }
 
-    function bindEvents() {
-      document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+    function copyShortlistToClipboard() {
+      const savedEntries = ENTRIES
+        .filter((e) => state.shortlist.has(e.id))
+        .sort((a, b) => ALPHA_COLLATOR.compare(a.n, b.n));
 
-      document.querySelectorAll('[data-toggle-section]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sec = btn.getAttribute('data-toggle-section');
-          if (!sec || !(sec in state.openSections)) return;
+      if (savedEntries.length === 0) return;
+
+      const text = savedEntries.map((e, idx) => {
+        return [
+          `${idx + 1}. ${e.n} (${e.b}) [${e.t} | ${e.e}]`,
+          `   Summary: ${e.plain}`,
+          `   Clinical Evidence: ${e.k}`,
+          `   Safety & Interactions: ${e.x}`
+        ].join("\n");
+      }).join("\n\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = `EVIDENCE INDEX — SAVED SHORTLIST (${savedEntries.length} items)\n\n${text}`;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        const btn = document.getElementById("copy-shortlist-btn");
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Copied!</span>`;
+        setTimeout(() => {
+          btn.innerHTML = origHtml;
+        }, 1800);
+      } catch (err) {}
+      document.body.removeChild(textarea);
+    }
+
+    // Event Delegation & Initialization
+    document.addEventListener("DOMContentLoaded", () => {
+      loadTheme();
+      loadShortlist();
+      loadUrlParams();
+
+      const searchInput = document.getElementById("search-input");
+      searchInput.value = state.search;
+
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("clear-search-btn").addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        searchInput.focus();
+        renderAll();
+      });
+
+      document.getElementById("clear-filters-btn").addEventListener("click", resetAllFilters);
+      document.getElementById("empty-reset-btn").addEventListener("click", resetAllFilters);
+
+      document.getElementById("clear-screens-btn").addEventListener("click", () => {
+        state.activeScreens.clear();
+        renderAll();
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+
+      document.getElementById("shortlist-filter-btn").addEventListener("click", () => {
+        state.onlyShortlist = !state.onlyShortlist;
+        renderAll();
+      });
+
+      document.getElementById("copy-shortlist-btn").addEventListener("click", copyShortlistToClipboard);
+
+      document.getElementById("expand-all-btn").addEventListener("click", () => {
+        const visible = getFilteredEntries();
+        const allExpanded = visible.length > 0 && visible.every((e) => state.expandedIds.has(e.id));
+        if (allExpanded) {
+          visible.forEach((e) => state.expandedIds.delete(e.id));
+        } else {
+          visible.forEach((e) => state.expandedIds.add(e.id));
+        }
+        renderCards();
+      });
+
+      // Section drawer toggles
+      document.querySelectorAll("[data-toggle-section]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sec = btn.getAttribute("data-toggle-section");
           state.openSections[sec] = !state.openSections[sec];
-          updateFilterDrawerUI();
+          renderFilterControls();
         });
       });
 
-      document.getElementById('shortlist-filter-btn').addEventListener('click', () => {
-        state.shortlistOnly = !state.shortlistOnly;
-        renderResults();
+      // Health mode switch
+      document.getElementById("mode-simple-btn").addEventListener("click", () => {
+        state.healthMode = "simple";
+        state.selectedSystem = null;
+        renderAll();
       });
 
-      document.getElementById('copy-shortlist-btn').addEventListener('click', e => {
-        copyShortlistSummaries(e.currentTarget);
+      document.getElementById("mode-advanced-btn").addEventListener("click", () => {
+        state.healthMode = "advanced";
+        state.selectedSimpleGoal = null;
+        renderAll();
       });
 
-      document.getElementById('expand-all-btn').addEventListener('click', () => {
-        const filtered = getFilteredEntries();
-        const allExpanded = filtered.length > 0 && filtered.every(e => state.expandedIds.has(e.id));
-        if (allExpanded) {
-          filtered.forEach(e => state.expandedIds.delete(e.id));
-        } else {
-          filtered.forEach(e => state.expandedIds.add(e.id));
-        }
-        renderResults();
-      });
-
-      const searchInput = document.getElementById('search-input');
-      searchInput.addEventListener('input', e => {
-        state.query = e.target.value;
-        renderResults();
-      });
-
-      document.getElementById('clear-search-btn').addEventListener('click', () => {
-        state.query = '';
-        searchInput.value = '';
-        searchInput.focus();
-        renderResults();
-      });
-
-      document.getElementById('clear-filters-btn').addEventListener('click', resetAllFilters);
-      document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
-
-      document.getElementById('clear-screens-btn').addEventListener('click', () => {
-        state.activeScreens.clear();
-        renderSafetyScreenPills();
-        renderResults();
-      });
-
-      document.getElementById('category-tabs').addEventListener('click', e => {
-        const btn = e.target.closest('[data-category]');
-        if (!btn) return;
-        state.category = btn.getAttribute('data-category');
-        renderCategoryTabs();
-        renderResults();
-      });
-
-      document.getElementById('mode-simple-btn').addEventListener('click', () => {
-        state.filterMode = 'simple';
-        renderSystemChips();
-        renderResults();
-      });
-
-      document.getElementById('mode-advanced-btn').addEventListener('click', () => {
-        state.filterMode = 'advanced';
-        renderSystemChips();
-        renderResults();
-      });
-
-      document.getElementById('system-chips').addEventListener('click', e => {
-        const goalBtn = e.target.closest('[data-goal]');
-        if (goalBtn) {
-          state.goal = goalBtn.getAttribute('data-goal');
-          renderSystemChips();
-          renderResults();
+      // Delegated clicks for filter pills & cards
+      document.body.addEventListener("click", (e) => {
+        const catBtn = e.target.closest("[data-category]");
+        if (catBtn) {
+          state.category = catBtn.getAttribute("data-category");
+          renderAll();
           return;
         }
-        const sysBtn = e.target.closest('[data-system]');
+
+        const simpleGoalBtn = e.target.closest("[data-simple-goal]");
+        if (simpleGoalBtn) {
+          const gid = simpleGoalBtn.getAttribute("data-simple-goal");
+          state.selectedSimpleGoal = state.selectedSimpleGoal === gid ? null : gid;
+          renderAll();
+          return;
+        }
+
+        const sysBtn = e.target.closest("[data-system]");
         if (sysBtn) {
-          state.system = sysBtn.getAttribute('data-system');
-          renderSystemChips();
-          renderResults();
-        }
-      });
-
-      document.getElementById('safety-screen-pills').addEventListener('click', e => {
-        const btn = e.target.closest('[data-screen]');
-        if (!btn) return;
-        const scId = btn.getAttribute('data-screen');
-        if (state.activeScreens.has(scId)) {
-          state.activeScreens.delete(scId);
-        } else {
-          state.activeScreens.add(scId);
-        }
-        renderSafetyScreenPills();
-        renderResults();
-      });
-
-      document.getElementById('cards-list').addEventListener('click', e => {
-        const shortlistBtn = e.target.closest('[data-shortlist-id]');
-        if (shortlistBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-          toggleShortlistItem(shortlistBtn.getAttribute('data-shortlist-id'));
+          const sys = sysBtn.getAttribute("data-system");
+          state.selectedSystem = state.selectedSystem === sys ? null : sys;
+          renderAll();
           return;
         }
-        const formBtn = e.target.closest('[data-filter-form]');
+
+        const screenBtn = e.target.closest("[data-screen]");
+        if (screenBtn) {
+          const sid = screenBtn.getAttribute("data-screen");
+          if (state.activeScreens.has(sid)) state.activeScreens.delete(sid);
+          else state.activeScreens.add(sid);
+          renderAll();
+          return;
+        }
+
+        const formBtn = e.target.closest("[data-form-filter]");
         if (formBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-          const clickedForm = formBtn.getAttribute('data-filter-form');
-          state.form = state.form === clickedForm ? '' : clickedForm;
-          renderResults();
+          const formVal = formBtn.getAttribute("data-form-filter");
+          state.search = formVal;
+          searchInput.value = formVal;
+          renderAll();
           return;
         }
-        const copyBtn = e.target.closest('[data-copy-id]');
-        if (copyBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-          copyEntrySummary(copyBtn.getAttribute('data-copy-id'), copyBtn);
+
+        const saveBtn = e.target.closest("[data-save-id]");
+        if (saveBtn) {
+          const id = saveBtn.getAttribute("data-save-id");
+          if (state.shortlist.has(id)) state.shortlist.delete(id);
+          else state.shortlist.add(id);
+          saveShortlist();
+          renderAll();
           return;
         }
-        const toggleBtn = e.target.closest('[data-toggle-id]');
-        if (toggleBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-          toggleCard(toggleBtn.getAttribute('data-toggle-id'));
+
+        const expandBtn = e.target.closest("[data-expand-id]");
+        if (expandBtn) {
+          const id = expandBtn.getAttribute("data-expand-id");
+          if (state.expandedIds.has(id)) state.expandedIds.delete(id);
+          else state.expandedIds.add(id);
+          renderCards();
           return;
         }
       });
 
-      // Floating Tooltip Handlers
-      const tooltipEl = document.getElementById('floating-tooltip');
-      function showTooltip(target) {
-        const text = target.getAttribute('data-tooltip');
+      // Floating tooltip handler for glossary terms & evidence tier badges
+      const tooltipEl = document.getElementById("floating-tooltip");
+      document.body.addEventListener("mouseover", (e) => {
+        const target = e.target.closest("[data-tooltip]");
+        if (!target) return;
+        const text = target.getAttribute("data-tooltip");
         if (!text) return;
         tooltipEl.textContent = text;
-        tooltipEl.classList.remove('hidden');
+        tooltipEl.classList.remove("hidden");
+
         const rect = target.getBoundingClientRect();
-        const tipRect = tooltipEl.getBoundingClientRect();
-        let top = rect.top - tipRect.height - 8;
-        if (top < 8) top = rect.bottom + 8;
-        let left = rect.left + rect.width / 2 - tipRect.width / 2;
-        left = Math.max(8, Math.min(left, window.innerWidth - tipRect.width - 8));
+        const top = Math.max(8, rect.top - tooltipEl.offsetHeight - 8);
+        const left = Math.min(window.innerWidth - tooltipEl.offsetWidth - 12, Math.max(12, rect.left));
         tooltipEl.style.top = `${top}px`;
         tooltipEl.style.left = `${left}px`;
-      }
-      function hideTooltip() {
-        tooltipEl.classList.add('hidden');
-      }
+      });
 
-      document.addEventListener('mouseover', e => {
-        const target = e.target.closest('[data-tooltip]');
-        if (target) showTooltip(target);
+      document.body.addEventListener("mouseout", (e) => {
+        if (e.target.closest("[data-tooltip]")) {
+          tooltipEl.classList.add("hidden");
+        }
       });
-      document.addEventListener('mouseout', e => {
-        if (e.target.closest('[data-tooltip]')) hideTooltip();
-      });
-      document.addEventListener('focusin', e => {
-        const target = e.target.closest('[data-tooltip]');
-        if (target) showTooltip(target);
-      });
-      document.addEventListener('focusout', e => {
-        if (e.target.closest('[data-tooltip]')) hideTooltip();
-      });
-    }
 
-    // Boot Application
-    initTheme();
-    loadShortlist();
-    loadStateFromUrl();
-    renderCategoryTabs();
-    renderSystemChips();
-    renderSafetyScreenPills();
-    bindEvents();
-    renderResults();
+      renderAll();
+    });
   </script>
 </body>
 </html>
