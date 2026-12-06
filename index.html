@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Evidence Index — Clinical Botanical & Functional Food Reference</title>
+  <title>Clinical Botanical &amp; Functional Food Reference</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,12 +45,12 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* Smooth CSS Grid Accordion Expand/Collapse */
+    /* Smooth CSS Grid Accordion Expand/Collapse for Entries & Top Filter Selectors */
     .accordion-wrapper {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
     }
     .accordion-wrapper.is-open {
       grid-template-rows: 1fr;
@@ -59,29 +59,75 @@
     .accordion-inner {
       overflow: hidden;
     }
+    .filter-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-top: 0;
+    }
+    .filter-drawer.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.25rem;
+    }
+    .filter-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Color-Blindness Accessibility Simulation & High-Contrast Assist Modes */
+    html[data-cvd="protanopia"] body {
+      filter: url(#cvd-protanopia);
+    }
+    html[data-cvd="deuteranopia"] body {
+      filter: url(#cvd-deuteranopia);
+    }
+    html[data-cvd="tritanopia"] body {
+      filter: url(#cvd-tritanopia);
+    }
+    html[data-cvd="achromatopsia"] body {
+      filter: grayscale(100%) contrast(1.08);
+    }
   </style>
 </head>
 <body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 min-h-screen flex flex-col antialiased selection:bg-emerald-200 dark:selection:bg-emerald-900">
+
+  <!-- Hidden SVG Color-Blindness Filters -->
+  <svg class="sr-only" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cvd-protanopia">
+        <feColorMatrix type="matrix" values="0.567, 0.433, 0.000, 0, 0  0.558, 0.442, 0.000, 0, 0  0.000, 0.242, 0.758, 0, 0  0, 0, 0, 1, 0"/>
+      </filter>
+      <filter id="cvd-deuteranopia">
+        <feColorMatrix type="matrix" values="0.625, 0.375, 0.000, 0, 0  0.700, 0.300, 0.000, 0, 0  0.000, 0.300, 0.700, 0, 0  0, 0, 0, 1, 0"/>
+      </filter>
+      <filter id="cvd-tritanopia">
+        <feColorMatrix type="matrix" values="0.950, 0.050, 0.000, 0, 0  0.000, 0.433, 0.567, 0, 0  0.000, 0.475, 0.525, 0, 0  0, 0, 0, 1, 0"/>
+      </filter>
+    </defs>
+  </svg>
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 shadow-2xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 space-y-2.5 sm:space-y-3">
 
-      <!-- Top Bar: Title, Shortlist, Expand All & Theme Toggle -->
+      <!-- Top Bar: Title, Last Updated, Shortlist, Expand All, Color-Blind Toggle & Theme Toggle -->
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
           <div class="h-8 w-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs shrink-0">
             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M10 2a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2zM10 15a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 15zM10 7a3 3 0 100 6 3 3 0 000-6zM15.657 5.404a.75.75 0 10-1.06-1.06l-1.061 1.06a.75.75 0 001.06 1.06l1.06-1.06zM6.464 14.596a.75.75 0 10-1.06-1.06l-1.06 1.06a.75.75 0 001.06 1.06l1.06-1.06zM18 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0118 10zM5 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 015 10zM14.596 15.657a.75.75 0 001.06-1.06l-1.06-1.061a.75.75 0 10-1.06 1.06l1.06 1.06zM5.404 6.464a.75.75 0 001.06-1.06l-1.06-1.06a.75.75 0 10-1.061 1.06l1.06 1.06z" clip-rule="evenodd" />
             </svg>
           </div>
-          <div>
+          <div class="min-w-0">
             <h1 class="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50 leading-none">
               Evidence Index
             </h1>
-            <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
-              Clinical Botanical &amp; Functional Food Reference
-            </p>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+              <span>Clinical Botanical &amp; Functional Food Reference</span>
+              <span aria-hidden="true" class="text-stone-300 dark:text-stone-600">•</span>
+              <span id="last-updated-display" class="text-[11px] text-stone-500 dark:text-stone-400"></span>
+            </div>
           </div>
         </div>
 
@@ -126,6 +172,21 @@
             class="inline-flex items-center gap-1 rounded-full border border-stone-300/90 dark:border-stone-700 bg-white/80 dark:bg-stone-900 px-2.5 py-1 text-[11px] font-medium text-stone-600 dark:text-stone-300 hover:border-stone-400 dark:hover:border-stone-600 hover:text-stone-900 dark:hover:text-stone-50 transition-colors focus:outline-none"
           >
             Expand all
+          </button>
+
+          <!-- Color-Blindness Toggle Beside Dark Mode -->
+          <button
+            id="cvd-toggle"
+            type="button"
+            aria-label="Cycle color-blindness display mode"
+            title="Cycle color-blindness modes (Normal, Protanopia, Deuteranopia, Tritanopia, High-Contrast Grayscale)"
+            class="inline-flex items-center gap-1 h-7 rounded-full border border-stone-300/90 dark:border-stone-700 bg-white/80 dark:bg-stone-900 px-2.5 text-[11px] font-medium text-stone-600 dark:text-stone-300 hover:border-stone-400 dark:hover:border-stone-600 hover:text-stone-900 dark:hover:text-stone-50 transition-colors focus:outline-none"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" />
+              <path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 010-1.186A10.004 10.004 0 0110 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0110 17c-4.257 0-7.893-2.66-9.336-6.41zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+            </svg>
+            <span id="cvd-mode-label">Vision: Normal</span>
           </button>
 
           <button
@@ -180,18 +241,18 @@
         </button>
       </div>
 
-      <!-- Mobile-Friendly Separate Filter Toggles -->
+      <!-- Mobile-Friendly Separate Filter Toggles (Tooltip Toggle Removed; Safety Screens Highlighted in Red) -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button
           id="toggle-categories-btn"
           type="button"
           aria-expanded="false"
           aria-controls="panel-categories"
-          class="inline-flex items-center gap-1.5 rounded-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-1 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 dark:hover:border-stone-600 transition-colors focus:outline-none"
+          class="inline-flex items-center gap-1.5 rounded-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-1 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 dark:hover:border-stone-600 transition-all duration-200 focus:outline-none"
         >
           <span class="font-semibold">Category</span>
           <span id="badge-category-active" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">All</span>
-          <svg id="chevron-categories" class="h-3.5 w-3.5 text-stone-400 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg id="chevron-categories" class="h-3.5 w-3.5 text-stone-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
           </svg>
         </button>
@@ -201,11 +262,11 @@
           type="button"
           aria-expanded="false"
           aria-controls="panel-systems"
-          class="inline-flex items-center gap-1.5 rounded-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-1 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 dark:hover:border-stone-600 transition-colors focus:outline-none"
+          class="inline-flex items-center gap-1.5 rounded-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-1 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 dark:hover:border-stone-600 transition-all duration-200 focus:outline-none"
         >
           <span class="font-semibold">Health Focus</span>
           <span id="badge-system-active" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">All</span>
-          <svg id="chevron-systems" class="h-3.5 w-3.5 text-stone-400 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg id="chevron-systems" class="h-3.5 w-3.5 text-stone-400 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
           </svg>
         </button>
@@ -215,54 +276,58 @@
           type="button"
           aria-expanded="false"
           aria-controls="panel-safety"
-          class="inline-flex items-center gap-1.5 rounded-full border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3 py-1 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 dark:hover:border-stone-600 transition-colors focus:outline-none"
+          class="inline-flex items-center gap-1.5 rounded-full border border-rose-400 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/70 px-3 py-1 text-xs font-semibold text-rose-800 dark:text-rose-200 shadow-2xs hover:bg-rose-100 dark:hover:bg-rose-900/70 transition-all duration-200 focus:outline-none"
         >
-          <span class="font-semibold">Safety Screens</span>
-          <span id="badge-safety-active" class="hidden rounded-full bg-rose-100 dark:bg-rose-900/70 px-1.5 py-0.2 text-[10px] font-bold text-rose-700 dark:text-rose-200 tabular-nums">0</span>
-          <svg id="chevron-safety" class="h-3.5 w-3.5 text-stone-400 transition-transform duration-150" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+          </svg>
+          <span>Safety Screens</span>
+          <span id="badge-safety-active" class="hidden rounded-full bg-white text-rose-700 px-1.5 py-0.2 text-[10px] font-extrabold tabular-nums">0</span>
+          <svg id="chevron-safety" class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
           </svg>
         </button>
-
-        <button
-          id="glossary-toggle-btn"
-          type="button"
-          aria-pressed="true"
-          title="Toggle dotted plain-language definitions on scientific terms"
-          class="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-300 dark:border-emerald-800/80 bg-emerald-50/70 dark:bg-emerald-950/50 px-2.5 py-1 text-[11px] font-medium text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors focus:outline-none"
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-          <span>Tooltips: On</span>
-        </button>
       </div>
 
-      <!-- Collapsible Panel 1: Category Chips -->
-      <div id="panel-categories" class="hidden pt-1 border-t border-stone-100 dark:border-stone-800/80">
-        <div id="category-tabs" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Botanical and food categories"></div>
-      </div>
-
-      <!-- Collapsible Panel 2: Health Focus Chips + Plain-Language Toggle -->
-      <div id="panel-systems" class="hidden pt-1.5 border-t border-stone-100 dark:border-stone-800/80 space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Select a health goal or body system:</span>
-          <button
-            id="plain-mode-btn"
-            type="button"
-            aria-pressed="true"
-            class="inline-flex items-center gap-1 rounded-full border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 px-2.5 py-0.5 text-[11px] font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 transition-colors focus:outline-none"
-          >
-            Labels: Plain-Language
-          </button>
+      <!-- Animated Collapsible Panel 1: Category Chips -->
+      <div id="panel-categories" class="filter-drawer" aria-hidden="true">
+        <div class="filter-drawer-inner">
+          <div class="pt-1.5 border-t border-stone-100 dark:border-stone-800/80">
+            <div id="category-tabs" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Botanical and food categories"></div>
+          </div>
         </div>
-        <div id="system-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Health focus filters"></div>
       </div>
 
-      <!-- Collapsible Panel 3: Safety Screen Chips -->
-      <div id="panel-safety" class="hidden pt-1.5 border-t border-stone-100 dark:border-stone-800/80 space-y-1.5">
-        <p class="text-[11px] text-stone-500 dark:text-stone-400">
-          Flag entries with documented medication interactions, pregnancy cautions, kidney/oxalate notes, or thyroid alerts:
-        </p>
-        <div id="safety-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Safety screen filters"></div>
+      <!-- Animated Collapsible Panel 2: Health Focus Chips + Plain-Language Toggle -->
+      <div id="panel-systems" class="filter-drawer" aria-hidden="true">
+        <div class="filter-drawer-inner">
+          <div class="pt-1.5 border-t border-stone-100 dark:border-stone-800/80 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Select a health goal or body system:</span>
+              <button
+                id="plain-mode-btn"
+                type="button"
+                aria-pressed="true"
+                class="inline-flex items-center gap-1 rounded-full border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 px-2.5 py-0.5 text-[11px] font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 transition-colors focus:outline-none"
+              >
+                Labels: Plain-Language
+              </button>
+            </div>
+            <div id="system-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Health focus filters"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Collapsible Panel 3: Safety Screen Chips (Red Highlighted Container) -->
+      <div id="panel-safety" class="filter-drawer" aria-hidden="true">
+        <div class="filter-drawer-inner">
+          <div class="rounded-xl border border-rose-300/90 dark:border-rose-800/80 bg-rose-50/75 dark:bg-rose-950/45 p-2.5 space-y-1.5">
+            <p class="text-[11px] font-medium text-rose-800 dark:text-rose-200">
+              Flag entries with documented medication interactions, pregnancy cautions, kidney/oxalate notes, or thyroid alerts:
+            </p>
+            <div id="safety-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Safety screen filters"></div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -348,12 +413,30 @@
     </div>
   </footer>
 
-  <!-- External Entries Database -->
+  <!-- External Entries & Glossary Database -->
   <script src="entries.js"></script>
 
   <!-- Application Engine -->
   <script>
     (function () {
+      const INDEX_LAST_UPDATED = "Dec 6, 2026, 11:31 AM";
+      const ENTRIES_LAST_UPDATED = typeof window.ENTRIES_LAST_UPDATED === "string" && window.ENTRIES_LAST_UPDATED.trim()
+        ? window.ENTRIES_LAST_UPDATED.trim()
+        : "Not loaded";
+
+      const lastUpdatedEl = document.getElementById("last-updated-display");
+      if (lastUpdatedEl) {
+        lastUpdatedEl.textContent = `Index updated: ${INDEX_LAST_UPDATED} · Entries updated: ${ENTRIES_LAST_UPDATED}`;
+      }
+
+      const CVD_MODES = [
+        { id: "normal", label: "Vision: Normal", toast: "Color vision: Normal" },
+        { id: "protanopia", label: "Vision: Protanopia", toast: "Color vision: Protanopia (Red-Weak)" },
+        { id: "deuteranopia", label: "Vision: Deuteranopia", toast: "Color vision: Deuteranopia (Green-Weak)" },
+        { id: "tritanopia", label: "Vision: Tritanopia", toast: "Color vision: Tritanopia (Blue-Weak)" },
+        { id: "achromatopsia", label: "Vision: Mono", toast: "Color vision: High-Contrast Monochrome" }
+      ];
+
       const CATEGORIES = [
         "All",
         "Herbs & Spices",
@@ -419,32 +502,10 @@
         }
       ];
 
-      const GLOSSARY = {
-        "RCTs": "Randomized Controlled Trials — human studies comparing an active treatment against a placebo.",
-        "RCT": "Randomized Controlled Trial — a human clinical study comparing an active intervention against a placebo.",
-        "Meta-analyses": "Studies pooling results across multiple independent clinical trials to measure overall effect.",
-        "Meta-analysis": "A statistical synthesis pooling results across multiple independent clinical trials.",
-        "AMPK": "AMP-activated protein kinase — a cellular energy sensor that improves glucose uptake and fat burning.",
-        "Nrf2": "A master cellular switch that turns on your body's own internal antioxidant and detox enzymes.",
-        "NF-kB": "Nuclear factor kappa-B — a primary inflammatory signaling switch involved in chronic inflammation.",
-        "COX-2": "Cyclooxygenase-2 — an enzyme that produces inflammatory prostaglandins linked to pain and swelling.",
-        "5-LOX": "5-lipoxygenase — an enzyme that produces inflammatory leukotrienes in joints and airways.",
-        "eNOS": "Endothelial nitric oxide synthase — the enzyme lining blood vessels that produces relaxing nitric oxide.",
-        "GABA-A": "The brain's main calming neurotransmitter receptor system.",
-        "CYP3A4": "A major liver and gut enzyme responsible for breaking down roughly half of all prescription medications.",
-        "CYP2D6": "A liver enzyme that metabolizes many antidepressants, beta-blockers, and pain medications.",
-        "CYP2C9": "A liver enzyme that metabolizes warfarin, NSAIDs, and several blood pressure/diabetes drugs.",
-        "P-gp": "P-glycoprotein — a cellular pump that controls how much of a drug gets absorbed into the bloodstream.",
-        "HbA1c": "Hemoglobin A1c — a 3-month average measure of blood sugar levels.",
-        "LDL-C": "Low-density lipoprotein cholesterol ('bad' cholesterol that can contribute to arterial plaque).",
-        "hs-CRP": "High-sensitivity C-reactive protein — a standard blood test measuring systemic inflammation.",
-        "WOMAC": "A standardized clinical questionnaire measuring osteoarthritis joint pain, stiffness, and physical function.",
-        "FODMAP": "Fermentable carbohydrates (fructans, polyols) that can trigger gas and bloating in sensitive IBS guts.",
-        "HMG-CoA reductase": "The liver's rate-limiting enzyme for manufacturing cholesterol (the same enzyme targeted by statins).",
-        "ACE": "Angiotensin-converting enzyme — narrows blood vessels; blocking it lowers blood pressure.",
-        "BDNF": "Brain-Derived Neurotrophic Factor — a protein supporting neuron survival, learning, and memory.",
-        "sIgA": "Secretory Immunoglobulin A — the frontline antibody protecting gut, sinus, and respiratory linings."
-      };
+      // Glossary loaded from external entries.js
+      const GLOSSARY = (window.EVIDENCE_GLOSSARY && typeof window.EVIDENCE_GLOSSARY === "object")
+        ? window.EVIDENCE_GLOSSARY
+        : {};
 
       // Load entries from external entries.js and sort alphabetically A–Z permanently
       const rawEntries = Array.isArray(window.EVIDENCE_ENTRIES) ? window.EVIDENCE_ENTRIES : [];
@@ -470,7 +531,7 @@
         shortlist: new Set(),
         expanded: new Set(),
         plainLabels: true,
-        tooltipsEnabled: true
+        cvdModeIndex: 0
       };
 
       // Safe localStorage helpers
@@ -501,6 +562,32 @@
           }
         } catch (err) {
           // Ignore
+        }
+      }
+
+      function applyCvdMode(index) {
+        state.cvdModeIndex = index % CVD_MODES.length;
+        const mode = CVD_MODES[state.cvdModeIndex];
+        document.documentElement.setAttribute("data-cvd", mode.id);
+        const labelEl = document.getElementById("cvd-mode-label");
+        const btnEl = document.getElementById("cvd-toggle");
+        if (labelEl) labelEl.textContent = mode.label;
+        if (btnEl) {
+          if (mode.id !== "normal") {
+            btnEl.classList.add("border-sky-400", "dark:border-sky-600", "bg-sky-50", "dark:bg-sky-950/60", "text-sky-800", "dark:text-sky-200");
+          } else {
+            btnEl.classList.remove("border-sky-400", "dark:border-sky-600", "bg-sky-50", "dark:bg-sky-950/60", "text-sky-800", "dark:text-sky-200");
+          }
+        }
+      }
+
+      function loadCvdMode() {
+        try {
+          const storedId = localStorage.getItem("evidence_index_cvd");
+          const foundIdx = CVD_MODES.findIndex((m) => m.id === storedId);
+          applyCvdMode(foundIdx >= 0 ? foundIdx : 0);
+        } catch (err) {
+          applyCvdMode(0);
         }
       }
 
@@ -572,13 +659,13 @@
 
       function annotateGlossary(text) {
         const escaped = escapeHtml(text);
-        if (!state.tooltipsEnabled) return escaped;
         const keys = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
-        const pattern = new RegExp("\\b(" + keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b", "g");
+        if (keys.length === 0) return escaped;
+        const pattern = new RegExp("\\b(" + keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b", "gi");
         return escaped.replace(pattern, (match) => {
-          const def = GLOSSARY[match];
-          if (!def) return match;
-          return `<span class="glossary-term" data-term="${escapeHtml(match)}">${match}</span>`;
+          const exactKey = keys.find((k) => k.toLowerCase() === match.toLowerCase());
+          if (!exactKey || !GLOSSARY[exactKey]) return match;
+          return `<span class="glossary-term" data-term="${escapeHtml(exactKey)}">${match}</span>`;
         });
       }
 
@@ -634,6 +721,21 @@
         }, 2200);
       }
 
+      function updateSafetyToggleButtonStyle() {
+        const safetyBtn = document.getElementById("toggle-safety-btn");
+        const safetyPanel = document.getElementById("panel-safety");
+        if (!safetyBtn || !safetyPanel) return;
+
+        const isPanelOpen = safetyPanel.classList.contains("is-open");
+        const hasActiveSafety = state.safety.size > 0;
+
+        if (isPanelOpen || hasActiveSafety) {
+          safetyBtn.className = "inline-flex items-center gap-1.5 rounded-full border border-rose-600 dark:border-rose-500 bg-rose-600 dark:bg-rose-600 px-3 py-1 text-xs font-semibold text-white shadow-xs hover:bg-rose-700 dark:hover:bg-rose-500 transition-all duration-200 focus:outline-none";
+        } else {
+          safetyBtn.className = "inline-flex items-center gap-1.5 rounded-full border border-rose-400 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/70 px-3 py-1 text-xs font-semibold text-rose-800 dark:text-rose-200 shadow-2xs hover:bg-rose-100 dark:hover:bg-rose-900/70 transition-all duration-200 focus:outline-none";
+        }
+      }
+
       function renderFilterControls() {
         // Category chips
         const catContainer = document.getElementById("category-tabs");
@@ -678,7 +780,7 @@
           `;
         }).join("");
 
-        // Safety chips
+        // Safety chips (High-Contrast Red Highlighting)
         const safeContainer = document.getElementById("safety-chips");
         safeContainer.innerHTML = SAFETY_SCREENS.map((screen) => {
           const active = state.safety.has(screen.id);
@@ -687,12 +789,13 @@
               type="button"
               data-safety="${escapeHtml(screen.id)}"
               aria-pressed="${active}"
-              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all ${
                 active
-                  ? "bg-rose-600 text-white shadow-2xs"
-                  : "bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700"
+                  ? "bg-rose-600 text-white ring-2 ring-rose-300 dark:ring-rose-800 shadow-xs"
+                  : "bg-white dark:bg-stone-900 border border-rose-300/90 dark:border-rose-800/80 text-rose-800 dark:text-rose-200 hover:bg-rose-100 dark:hover:bg-rose-900/50"
               }"
             >
+              ${active ? '<span aria-hidden="true">✓</span>' : ""}
               <span>${escapeHtml(screen.label)}</span>
             </button>
           `;
@@ -712,17 +815,12 @@
           safeBadge.classList.add("hidden");
         }
 
+        updateSafetyToggleButtonStyle();
+
         // Plain mode button text
         document.getElementById("plain-mode-btn").textContent = state.plainLabels
           ? "Labels: Plain-Language"
           : "Labels: Clinical";
-
-        // Glossary button text
-        const glossBtn = document.getElementById("glossary-toggle-btn");
-        glossBtn.setAttribute("aria-pressed", String(state.tooltipsEnabled));
-        glossBtn.innerHTML = state.tooltipsEnabled
-          ? '<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span><span>Tooltips: On</span>'
-          : '<span class="h-1.5 w-1.5 rounded-full bg-stone-400"></span><span>Tooltips: Off</span>';
 
         // Shortlist button state
         const shortlistBtn = document.getElementById("shortlist-filter-btn");
@@ -761,11 +859,12 @@
         if (state.search) clearSearchBtn.classList.remove("hidden");
         else clearSearchBtn.classList.add("hidden");
 
+        const hasSafetyActive = state.safety.size > 0;
         const hasFilters =
           Boolean(state.search) ||
           state.category !== "All" ||
           state.system !== "All" ||
-          state.safety.size > 0 ||
+          hasSafetyActive ||
           state.shortlistOnly;
 
         if (hasFilters) {
@@ -780,7 +879,7 @@
           }
           state.safety.forEach((sId) => {
             const sObj = SAFETY_SCREENS.find((s) => s.id === sId);
-            if (sObj) tags.push(`<span class="rounded-full bg-rose-100 dark:bg-rose-900/60 px-2 py-0.5 font-semibold text-rose-800 dark:text-rose-200">${escapeHtml(sObj.label)}</span>`);
+            if (sObj) tags.push(`<span class="rounded-full bg-rose-600 px-2 py-0.5 font-semibold text-white">Safety: ${escapeHtml(sObj.label)}</span>`);
           });
           if (state.search) tags.push(`<span class="rounded-full bg-stone-100 dark:bg-stone-800 px-2 py-0.5 font-medium">"${escapeHtml(state.search)}"</span>`);
           filterSummary.innerHTML = `<span class="text-stone-400">Active:</span>` + tags.join("");
@@ -812,11 +911,16 @@
           const pubmedHref = buildPubMedHref(entry);
 
           const hasSevereAlert = /MAJOR|STRICTLY AVOID|TOXIC|EXTREME IODINE|HIGH OXALATE|HIGH IODINE|GRAPEFRUIT WARNING|G6PD DEFICIENCY|NARROW THERAPEUTIC/i.test(entry.x);
+          const emphasizeRedSafety = hasSevereAlert || hasSafetyActive;
+
+          const cardBorderClasses = hasSafetyActive
+            ? "border-2 border-rose-500 dark:border-rose-500 ring-2 ring-rose-500/25 dark:ring-rose-500/30 shadow-sm"
+            : "border border-stone-200/90 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 shadow-2xs";
 
           return `
             <article
               data-entry-id="${escapeHtml(entry.id)}"
-              class="group rounded-2xl border border-stone-200/90 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-5 shadow-2xs hover:border-stone-300 dark:hover:border-stone-700 transition-all flex flex-col justify-between"
+              class="group rounded-2xl ${cardBorderClasses} bg-white dark:bg-stone-900 p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between"
             >
               <div>
                 <!-- Header Row -->
@@ -890,8 +994,10 @@
 
                   ${
                     hasSevereAlert
-                      ? `<span class="inline-flex items-center rounded-full bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 px-2 py-0.5 text-[11px] font-semibold text-rose-700 dark:text-rose-200">Safety Alert</span>`
-                      : ""
+                      ? `<span class="inline-flex items-center rounded-full bg-rose-600 text-white px-2 py-0.5 text-[11px] font-semibold shadow-2xs">Safety Alert</span>`
+                      : hasSafetyActive
+                        ? `<span class="inline-flex items-center rounded-full bg-rose-100 dark:bg-rose-950/80 border border-rose-300 dark:border-rose-700 px-2 py-0.5 text-[11px] font-semibold text-rose-800 dark:text-rose-200">Safety Screen Match</span>`
+                        : ""
                   }
                 </div>
 
@@ -933,17 +1039,17 @@
                       }
 
                       <div class="rounded-xl ${
-                        hasSevereAlert
-                          ? "bg-rose-50/80 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/80"
-                          : "bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/70 dark:border-amber-800/60"
-                      } p-3 border">
+                        emphasizeRedSafety
+                          ? "bg-rose-50 dark:bg-rose-950/55 border-2 border-rose-400 dark:border-rose-700"
+                          : "bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/60"
+                      } p-3">
                         <p class="font-semibold ${
-                          hasSevereAlert
+                          emphasizeRedSafety
                             ? "text-rose-900 dark:text-rose-200"
                             : "text-amber-900 dark:text-amber-200"
                         } mb-0.5">Safety &amp; Interactions</p>
                         <p class="${
-                          hasSevereAlert
+                          emphasizeRedSafety
                             ? "text-rose-800 dark:text-rose-300"
                             : "text-amber-800 dark:text-amber-300"
                         }">${annotateGlossary(entry.x)}</p>
@@ -1025,15 +1131,20 @@
         const btn = document.getElementById(btnId);
         const panel = document.getElementById(panelId);
         const chevron = document.getElementById(chevronId);
-        const isOpen = !panel.classList.contains("hidden");
+        const isOpen = panel.classList.contains("is-open");
         if (isOpen) {
-          panel.classList.add("hidden");
+          panel.classList.remove("is-open");
+          panel.setAttribute("aria-hidden", "true");
           btn.setAttribute("aria-expanded", "false");
           chevron.classList.remove("rotate-180");
         } else {
-          panel.classList.remove("hidden");
+          panel.classList.add("is-open");
+          panel.setAttribute("aria-hidden", "false");
           btn.setAttribute("aria-expanded", "true");
           chevron.classList.add("rotate-180");
+        }
+        if (btnId === "toggle-safety-btn") {
+          updateSafetyToggleButtonStyle();
         }
       }
 
@@ -1050,6 +1161,7 @@
 
       // Initialize
       loadTheme();
+      loadCvdMode();
       loadStoredShortlist();
       readUrlState();
       document.getElementById("search-input").value = state.search;
@@ -1119,12 +1231,6 @@
         renderResults();
       });
 
-      document.getElementById("glossary-toggle-btn").addEventListener("click", () => {
-        state.tooltipsEnabled = !state.tooltipsEnabled;
-        renderFilterControls();
-        renderResults();
-      });
-
       document.getElementById("shortlist-filter-btn").addEventListener("click", () => {
         state.shortlistOnly = !state.shortlistOnly;
         renderFilterControls();
@@ -1151,6 +1257,18 @@
         renderResults();
       });
 
+      document.getElementById("cvd-toggle").addEventListener("click", () => {
+        const nextIdx = (state.cvdModeIndex + 1) % CVD_MODES.length;
+        applyCvdMode(nextIdx);
+        const mode = CVD_MODES[nextIdx];
+        showToast(mode.toast);
+        try {
+          localStorage.setItem("evidence_index_cvd", mode.id);
+        } catch (err) {
+          // Ignore
+        }
+      });
+
       document.getElementById("theme-toggle").addEventListener("click", () => {
         const isDark = document.documentElement.classList.toggle("dark");
         try {
@@ -1160,7 +1278,7 @@
         }
       });
 
-      // Delegated Card Actions
+      // Delegated Card Actions (Smooth in-place accordion update when expanding single cards)
       document.getElementById("entries-grid").addEventListener("click", (e) => {
         const actionBtn = e.target.closest("[data-action]");
         if (!actionBtn) return;
@@ -1168,9 +1286,28 @@
         const id = actionBtn.getAttribute("data-id");
 
         if (action === "toggle-expand") {
-          if (state.expanded.has(id)) state.expanded.delete(id);
-          else state.expanded.add(id);
-          renderResults();
+          const willOpen = !state.expanded.has(id);
+          if (willOpen) state.expanded.add(id);
+          else state.expanded.delete(id);
+
+          const cardEl = actionBtn.closest("article[data-entry-id]");
+          const accordionEl = cardEl ? cardEl.querySelector(".accordion-wrapper") : null;
+          const labelSpan = actionBtn.querySelector("span");
+          const chevronSvg = actionBtn.querySelector("svg");
+
+          if (accordionEl && labelSpan && chevronSvg) {
+            accordionEl.classList.toggle("is-open", willOpen);
+            accordionEl.setAttribute("aria-hidden", String(!willOpen));
+            actionBtn.setAttribute("aria-expanded", String(willOpen));
+            labelSpan.textContent = willOpen ? "Hide clinical details" : "Clinical details & safety";
+            chevronSvg.classList.toggle("rotate-180", willOpen);
+
+            const filtered = getFilteredEntries();
+            const allVisibleExpanded = filtered.length > 0 && filtered.every((item) => state.expanded.has(item.id));
+            document.getElementById("expand-all-btn").textContent = allVisibleExpanded ? "Collapse all" : "Expand all";
+          } else {
+            renderResults();
+          }
         } else if (action === "toggle-shortlist") {
           if (state.shortlist.has(id)) {
             state.shortlist.delete(id);
@@ -1212,7 +1349,7 @@
 
       document.addEventListener("mouseover", (e) => {
         const termEl = e.target.closest(".glossary-term");
-        if (termEl && state.tooltipsEnabled) positionTooltip(termEl);
+        if (termEl) positionTooltip(termEl);
       });
 
       document.addEventListener("mouseout", (e) => {
@@ -1223,7 +1360,7 @@
 
       document.addEventListener("click", (e) => {
         const termEl = e.target.closest(".glossary-term");
-        if (termEl && state.tooltipsEnabled) {
+        if (termEl) {
           e.stopPropagation();
           positionTooltip(termEl);
         } else {
