@@ -200,7 +200,7 @@
               <path d="M10 2a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 2zM10 15a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 15zM10 7a3 3 0 100 6 3 3 0 000-6zM15.657 5.404a.75.75 0 10-1.06-1.06l-1.061 1.06a.75.75 0 001.06 1.06l1.06-1.06zM6.464 14.596a.75.75 0 10-1.06-1.06l-1.06 1.06a.75.75 0 001.06 1.06l1.06-1.06zM18 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0118 10zM5 10a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 015 10zM14.596 15.657a.75.75 0 001.06-1.06l-1.06-1.061a.75.75 0 10-1.06 1.06l1.06 1.06zM5.404 6.464a.75.75 0 001.06-1.06l-1.06-1.06a.75.75 0 10-1.061 1.06l1.06 1.06z" />
             </svg>
             <svg class="h-3.5 w-3.5 block dark:hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M7.455 2.004a.75.75 0 01.26.77 7 7 0 009.958 7.967.75.75 0 011.067.853A8.5 8.5 0 116.647 1.921a.75.75 0 01.808.083z" clip-rule="evenodd" />
+              <path fill-rule="evenodd" d="M7.455 2.004a.75.75 0 01.26.77 7 7 0 009.958 7.967.75.75 0 011.067.853A8.5 8.5 0 116.647 19.21a.75.75 0 01.808.083z" clip-rule="evenodd" />
             </svg>
           </button>
         </div>
@@ -241,7 +241,7 @@
         </button>
       </div>
 
-      <!-- Mobile-Friendly Separate Filter Toggles (Tooltip Toggle Removed; Safety Screens Highlighted in Red) -->
+      <!-- Mobile-Friendly Separate Filter Toggles -->
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <button
           id="toggle-categories-btn"
@@ -298,32 +298,21 @@
         </div>
       </div>
 
-      <!-- Animated Collapsible Panel 2: Health Focus Chips + Plain-Language Toggle -->
+      <!-- Animated Collapsible Panel 2: Health Focus Chips (All -> Simple/Clinical Toggle -> Systems/Goals) -->
       <div id="panel-systems" class="filter-drawer" aria-hidden="true">
         <div class="filter-drawer-inner">
-          <div class="pt-1.5 border-t border-stone-100 dark:border-stone-800/80 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">Select a health goal or body system:</span>
-              <button
-                id="plain-mode-btn"
-                type="button"
-                aria-pressed="true"
-                class="inline-flex items-center gap-1 rounded-full border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 px-2.5 py-0.5 text-[11px] font-medium text-stone-700 dark:text-stone-200 hover:border-stone-400 transition-colors focus:outline-none"
-              >
-                Labels: Plain-Language
-              </button>
-            </div>
+          <div class="pt-1.5 border-t border-stone-100 dark:border-stone-800/80">
             <div id="system-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Health focus filters"></div>
           </div>
         </div>
       </div>
 
-      <!-- Animated Collapsible Panel 3: Safety Screen Chips (Red Highlighted Container) -->
+      <!-- Animated Collapsible Panel 3: Safety Screen Chips (Flag Entries Without Hiding) -->
       <div id="panel-safety" class="filter-drawer" aria-hidden="true">
         <div class="filter-drawer-inner">
           <div class="rounded-xl border border-rose-300/90 dark:border-rose-800/80 bg-rose-50/75 dark:bg-rose-950/45 p-2.5 space-y-1.5">
             <p class="text-[11px] font-medium text-rose-800 dark:text-rose-200">
-              Flag entries with documented medication interactions, pregnancy cautions, kidney/oxalate notes, or thyroid alerts:
+              Flag matching entries without hiding others (medication interactions, pregnancy cautions, kidney/oxalate notes, or thyroid alerts):
             </p>
             <div id="safety-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Safety screen filters"></div>
           </div>
@@ -359,7 +348,7 @@
     <div id="empty-state" class="hidden text-center py-14 px-4 rounded-2xl border border-dashed border-stone-300 dark:border-stone-800 bg-white/60 dark:bg-stone-900/40">
       <p class="font-editorial text-lg font-semibold text-stone-800 dark:text-stone-100">No matching botanicals or foods found</p>
       <p class="mt-1 text-xs text-stone-500 dark:text-stone-400 max-w-md mx-auto">
-        Try clearing a category, health focus, or safety screen filter, or search with a broader symptom or common name.
+        Try clearing a category or health focus filter, or search with a broader symptom or common name.
       </p>
       <button
         id="empty-reset-btn"
@@ -419,7 +408,7 @@
   <!-- Application Engine -->
   <script>
     (function () {
-      const INDEX_LAST_UPDATED = "Dec 6, 2026, 11:31 AM";
+      const INDEX_LAST_UPDATED = "Dec 6, 2026, 12:30 PM";
       const ENTRIES_LAST_UPDATED = typeof window.ENTRIES_LAST_UPDATED === "string" && window.ENTRIES_LAST_UPDATED.trim()
         ? window.ENTRIES_LAST_UPDATED.trim()
         : "Not loaded";
@@ -682,6 +671,17 @@
         return "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(cleanQuery);
       }
 
+      // Checks whether an entry matches all currently selected safety screens (used for flagging, not hiding)
+      function isEntryFlaggedBySafety(entry) {
+        if (state.safety.size === 0) return false;
+        for (const screenId of state.safety) {
+          const screenObj = SAFETY_SCREENS.find((s) => s.id === screenId);
+          if (screenObj && !screenObj.test(entry)) return false;
+        }
+        return true;
+      }
+
+      // Safety screens intentionally do NOT hide entries; they flag matching entries instead
       function getFilteredEntries() {
         const normQuery = normalizeText(state.search);
         const tokens = normQuery ? normQuery.split(" ") : [];
@@ -690,11 +690,6 @@
           if (state.shortlistOnly && !state.shortlist.has(entry.id)) return false;
           if (state.category !== "All" && entry.t !== state.category) return false;
           if (state.system !== "All" && entry.s !== state.system) return false;
-
-          for (const screenId of state.safety) {
-            const screenObj = SAFETY_SCREENS.find((s) => s.id === screenId);
-            if (screenObj && !screenObj.test(entry)) return false;
-          }
 
           if (tokens.length > 0) {
             const haystack = normalizeText(
@@ -759,9 +754,43 @@
           `;
         }).join("");
 
-        // System chips
+        // System chips: All button first, then Simple / Clinical toggle, then specific systems/goals
         const sysContainer = document.getElementById("system-chips");
-        sysContainer.innerHTML = SYSTEMS.map((sys) => {
+        const allSys = SYSTEMS[0];
+        const otherSystems = SYSTEMS.slice(1);
+        const allActive = state.system === allSys.id;
+        const allLabel = state.plainLabels ? allSys.plain : allSys.clinical;
+
+        const allBtnHtml = `
+          <button
+            type="button"
+            data-system="${escapeHtml(allSys.id)}"
+            aria-pressed="${allActive}"
+            class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+              allActive
+                ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 shadow-2xs"
+                : "bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700"
+            }"
+          >
+            ${escapeHtml(allLabel)}
+          </button>
+        `;
+
+        const modeToggleHtml = `
+          <button
+            id="plain-mode-btn"
+            type="button"
+            aria-pressed="${state.plainLabels}"
+            title="Switch between Simple (plain-language) and Clinical labels"
+            class="inline-flex items-center gap-1 rounded-full border border-emerald-400/90 dark:border-emerald-700 bg-emerald-50/90 dark:bg-emerald-950/50 px-2.5 py-1 text-[11px] font-semibold text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors focus:outline-none"
+          >
+            <span>${state.plainLabels ? "Simple" : "Clinical"}</span>
+            <span class="opacity-60">/</span>
+            <span class="opacity-75">${state.plainLabels ? "Clinical" : "Simple"}</span>
+          </button>
+        `;
+
+        const systemBtnsHtml = otherSystems.map((sys) => {
           const active = state.system === sys.id;
           const label = state.plainLabels ? sys.plain : sys.clinical;
           return `
@@ -779,6 +808,8 @@
             </button>
           `;
         }).join("");
+
+        sysContainer.innerHTML = allBtnHtml + modeToggleHtml + systemBtnsHtml;
 
         // Safety chips (High-Contrast Red Highlighting)
         const safeContainer = document.getElementById("safety-chips");
@@ -817,11 +848,6 @@
 
         updateSafetyToggleButtonStyle();
 
-        // Plain mode button text
-        document.getElementById("plain-mode-btn").textContent = state.plainLabels
-          ? "Labels: Plain-Language"
-          : "Labels: Clinical";
-
         // Shortlist button state
         const shortlistBtn = document.getElementById("shortlist-filter-btn");
         shortlistBtn.setAttribute("aria-pressed", String(state.shortlistOnly));
@@ -854,12 +880,16 @@
         const filterBanner = document.getElementById("active-filter-banner");
         const filterSummary = document.getElementById("active-filter-summary");
 
-        countEl.textContent = `${filtered.length} of ${ENTRIES.length}`;
+        const hasSafetyActive = state.safety.size > 0;
+        const flaggedCount = hasSafetyActive ? filtered.filter((e) => isEntryFlaggedBySafety(e)).length : 0;
+
+        countEl.textContent = hasSafetyActive
+          ? `${filtered.length} shown · ${flaggedCount} flagged`
+          : `${filtered.length} of ${ENTRIES.length}`;
 
         if (state.search) clearSearchBtn.classList.remove("hidden");
         else clearSearchBtn.classList.add("hidden");
 
-        const hasSafetyActive = state.safety.size > 0;
         const hasFilters =
           Boolean(state.search) ||
           state.category !== "All" ||
@@ -909,11 +939,9 @@
           const sysLabel = sysObj ? (state.plainLabels ? sysObj.plain : sysObj.clinical) : entry.s;
           const intake = extractStudiedIntake(entry.k);
           const pubmedHref = buildPubMedHref(entry);
+          const isFlagged = isEntryFlaggedBySafety(entry);
 
-          const hasSevereAlert = /MAJOR|STRICTLY AVOID|TOXIC|EXTREME IODINE|HIGH OXALATE|HIGH IODINE|GRAPEFRUIT WARNING|G6PD DEFICIENCY|NARROW THERAPEUTIC/i.test(entry.x);
-          const emphasizeRedSafety = hasSevereAlert || hasSafetyActive;
-
-          const cardBorderClasses = hasSafetyActive
+          const cardBorderClasses = isFlagged
             ? "border-2 border-rose-500 dark:border-rose-500 ring-2 ring-rose-500/25 dark:ring-rose-500/30 shadow-sm"
             : "border border-stone-200/90 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 shadow-2xs";
 
@@ -993,11 +1021,9 @@
                   }
 
                   ${
-                    hasSevereAlert
-                      ? `<span class="inline-flex items-center rounded-full bg-rose-600 text-white px-2 py-0.5 text-[11px] font-semibold shadow-2xs">Safety Alert</span>`
-                      : hasSafetyActive
-                        ? `<span class="inline-flex items-center rounded-full bg-rose-100 dark:bg-rose-950/80 border border-rose-300 dark:border-rose-700 px-2 py-0.5 text-[11px] font-semibold text-rose-800 dark:text-rose-200">Safety Screen Match</span>`
-                        : ""
+                    isFlagged
+                      ? `<span class="inline-flex items-center rounded-full bg-rose-100 dark:bg-rose-950/80 border border-rose-300 dark:border-rose-700 px-2 py-0.5 text-[11px] font-semibold text-rose-800 dark:text-rose-200">Safety Flag</span>`
+                      : ""
                   }
                 </div>
 
@@ -1039,17 +1065,17 @@
                       }
 
                       <div class="rounded-xl ${
-                        emphasizeRedSafety
+                        isFlagged
                           ? "bg-rose-50 dark:bg-rose-950/55 border-2 border-rose-400 dark:border-rose-700"
                           : "bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/60"
                       } p-3">
                         <p class="font-semibold ${
-                          emphasizeRedSafety
+                          isFlagged
                             ? "text-rose-900 dark:text-rose-200"
                             : "text-amber-900 dark:text-amber-200"
                         } mb-0.5">Safety &amp; Interactions</p>
                         <p class="${
-                          emphasizeRedSafety
+                          isFlagged
                             ? "text-rose-800 dark:text-rose-300"
                             : "text-amber-800 dark:text-amber-300"
                         }">${annotateGlossary(entry.x)}</p>
@@ -1207,6 +1233,14 @@
       });
 
       document.getElementById("system-chips").addEventListener("click", (e) => {
+        const modeBtn = e.target.closest("#plain-mode-btn");
+        if (modeBtn) {
+          state.plainLabels = !state.plainLabels;
+          renderFilterControls();
+          renderResults();
+          return;
+        }
+
         const btn = e.target.closest("[data-system]");
         if (!btn) return;
         const sysId = btn.getAttribute("data-system");
@@ -1221,12 +1255,6 @@
         const safeId = btn.getAttribute("data-safety");
         if (state.safety.has(safeId)) state.safety.delete(safeId);
         else state.safety.add(safeId);
-        renderFilterControls();
-        renderResults();
-      });
-
-      document.getElementById("plain-mode-btn").addEventListener("click", () => {
-        state.plainLabels = !state.plainLabels;
         renderFilterControls();
         renderResults();
       });
