@@ -1,8 +1,9 @@
 // Clinical Botanical & Functional Food Reference — Entries & Layman Glossary Database
 // Hosted alongside index.html on GitHub Pages
-window.ENTRIES_LAST_UPDATED = "Dec 6, 2026, 11:31 AM";
+window.ENTRIES_LAST_UPDATED = "Dec 6, 2026, 7:00 PM";
 
 window.EVIDENCE_GLOSSARY = {
+  // Existing terms
   "RCTs": "Randomized Controlled Trials—clinical studies where participants are randomly assigned to receive the plant/food or a placebo to prove real-world effectiveness.",
   "Meta-analyses": "Comprehensive reviews that combine data from multiple independent clinical trials to find the strongest overall evidence.",
   "Meta-analysis": "A comprehensive review that combines data from multiple independent clinical trials to find the strongest overall evidence.",
@@ -66,9 +67,61 @@ window.EVIDENCE_GLOSSARY = {
   "Aquaretic": "Increasing kidney water excretion without depleting essential electrolytes like potassium.",
   "Peristalsis": "Wave-like muscle contractions that move food and waste smoothly through the digestive tract.",
   "Mitochondrial": "Relating to mitochondria, the tiny power plants inside cells that generate usable energy (ATP).",
-  "Mitophagy": "The cell's natural recycling process that clears out worn-out mitochondria so healthy new ones can replace them."
-};
+  "Mitophagy": "The cell's natural recycling process that clears out worn-out mitochondria so healthy new ones can replace them.",
 
+  // Expanded terms — Clinical & Cardiometabolic
+  "LDL": "Low-Density Lipoprotein—often called 'bad' cholesterol because excess oxidized LDL particles can deposit plaque inside artery walls.",
+  "HDL": "High-Density Lipoprotein—lipoproteins that help carry excess cholesterol away from tissues and back to the liver for clearance.",
+  "Triglycerides": "The main type of fat in blood and body fat stores; high fasting or post-meal levels are linked to metabolic and heart strain.",
+  "hs-CRP": "High-Sensitivity C-Reactive Protein—a blood marker of low-grade systemic inflammation.",
+  "HOMA-IR": "A calculation using fasting glucose and fasting insulin to estimate how hard the body works to keep blood sugar normal (insulin resistance).",
+  "GLUT4": "A glucose transporter protein that moves blood sugar from the bloodstream into muscle and fat cells, especially after exercise or insulin signaling.",
+  "PCSK9": "A liver protein that breaks down LDL receptors; blocking or lowering it lets the liver clear more LDL cholesterol from the blood.",
+  "ACE": "Angiotensin-Converting Enzyme—an enzyme that helps constrict blood vessels and raise blood pressure; natural or drug inhibitors relax vessels.",
+  "VO2 max": "The maximum rate of oxygen your body can use during intense exercise—a key measure of cardiorespiratory fitness.",
+  "Intermittent claudication": "Cramping, aching, or tiredness in leg muscles during walking caused by narrowed arteries, eased by rest.",
+  "Chronic venous insufficiency": "A condition where leg vein valves weaken, making it harder for blood to return upward and causing ankle swelling or heaviness.",
+  "Nocturia": "Waking one or more times during the night to urinate.",
+  "BPH": "Benign Prostatic Hyperplasia—non-cancerous enlargement of the prostate gland that can affect urine flow and nighttime bathroom trips.",
+  "PCOS": "Polycystic Ovary Syndrome—a common hormone and metabolic condition often involving irregular cycles, higher androgens, and insulin resistance.",
+
+  // Expanded terms — Pharmacology & Drug Interactions
+  "CYP1A2": "A liver enzyme involved in clearing caffeine, melatonin, and certain psychiatric or heart medications.",
+  "DOACs": "Direct Oral Anticoagulants—modern prescription blood thinners (such as apixaban or rivaroxaban) used to prevent clots or stroke.",
+  "SSRIs": "Selective Serotonin Reuptake Inhibitors—a common class of antidepressant medications that increase serotonin signaling in the brain.",
+  "SNRIs": "Serotonin-Norepinephrine Reuptake Inhibitors—medications used for mood or chronic pain that increase serotonin and norepinephrine.",
+  "MAOIs": "Monoamine Oxidase Inhibitors—an older class of antidepressants that slow breakdown of neurotransmitters like serotonin and tyramine.",
+  "Serotonin syndrome": "A potentially serious reaction from excess serotonin activity (often from combining serotonergic drugs/herbs), causing agitation, sweating, fast heart rate, or muscle twitching.",
+  "HPA-axis": "Hypothalamic-Pituitary-Adrenal axis—the body's central stress-response system that regulates cortisol release.",
+  "First-pass metabolism": "The breakdown of an oral substance by gut wall and liver enzymes before it reaches systemic circulation.",
+
+  // Expanded terms — Gut, Microbiome & Nutrition
+  "Prebiotic": "Non-digestible fibers or plant compounds that selectively feed helpful gut bacteria, supporting beneficial byproducts like short-chain fatty acids.",
+  "Butyrate": "A short-chain fatty acid made when gut microbes ferment fiber; it fuels colon lining cells and helps calm gut inflammation.",
+  "Resistant starch": "Starch that resists digestion in the small intestine and ferments in the colon like prebiotic fiber, helping steady blood sugar.",
+  "Beta-glucan": "A viscous soluble fiber found in oats, barley, and mushrooms that forms a gel in the gut to lower cholesterol and smooth blood sugar.",
+  "Inulin": "A natural prebiotic fructan fiber found in chicory, garlic, leeks, and artichokes that feeds helpful gut bacteria and can trigger IBS gas.",
+  "Sorbitol": "A sugar alcohol found in fruits like prunes, apples, and pears that draws water into the gut and counts as a FODMAP.",
+  "Mannitol": "A sugar alcohol found in foods like mushrooms, cauliflower, and celery that can cause bloating in FODMAP-sensitive people.",
+  "Lectins": "Carbohydrate-binding proteins present in raw legumes and grains; thorough cooking neutralizes harmful lectins in beans.",
+  "SIBO": "Small Intestinal Bacterial Overgrowth—excess bacterial fermentation in the small intestine that can cause bloating, gas, or altered bowel habits.",
+  "Alpha-amylase": "A digestive enzyme in saliva and the small intestine that starts breaking starches down into smaller sugars.",
+  "Glycemic index": "A measure of how quickly a carbohydrate food raises blood sugar compared to pure glucose.",
+
+  // Expanded terms — Botanical & Phytochemical Chemistry
+  "Alkaloids": "Nitrogen-containing plant compounds (such as berberine or caffeine) that often have strong nerve, metabolic, or digestive effects.",
+  "Terpenes": "Aromatic hydrocarbons in essential oils and herbs (such as limonene, myrcene, and pinene) that give plants their scent and can modulate mood or airways.",
+  "Carotenoids": "Red, orange, and yellow fat-soluble plant pigments (like beta-carotene, lycopene, lutein, and astaxanthin) with antioxidant and eye/skin roles.",
+  "Lutein": "A yellow carotenoid concentrated in the macula of the eye that helps filter blue light and support visual sharpness.",
+  "Zeaxanthin": "A macular carotenoid closely paired with lutein in the retina to protect light-sensitive cells from oxidative stress.",
+  "Lycopene": "A red carotenoid abundant in cooked tomatoes and watermelon that helps protect lipids and blood vessels from oxidative stress.",
+  "Flavonoids": "A large family of plant polyphenols (including quercetin, catechins, and luteolin) known for antioxidant, vascular, and anti-inflammatory actions.",
+  "Quercetin": "A widely studied plant flavonoid (high in onions, capers, and apples) with antioxidant, blood-vessel, and mast-cell-calming properties.",
+  "EGCG": "Epigallocatechin gallate—the main active catechin polyphenol in green tea studied for metabolic, vascular, and cellular protection.",
+  "Lignans": "Plant polyphenols (abundant in flaxseed and sesame) converted by gut microbes into enterolactone, studied for heart and hormone balance.",
+  "Sorbitol": "A sugar alcohol found in stone fruits and pears that draws water into the bowel and can trigger bloating in IBS.",
+  "Beta-glucans": "Soluble polysaccharides in oats, barley, and medicinal mushrooms that support cholesterol balance and immune receptor signaling."
+};
 window.EVIDENCE_ENTRIES = [
   {
     "id": "e1",
