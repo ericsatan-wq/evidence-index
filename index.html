@@ -448,12 +448,12 @@
     <span>Top</span>
   </button>
 
-  <!-- Floating Glossary Tooltip Popover -->
-  <div
-    id="glossary-tooltip"
-    role="tooltip"
-    class="hidden fixed z-50 max-w-xs rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-900 dark:bg-stone-800 text-stone-50 px-3 py-2 text-xs leading-relaxed shadow-xl pointer-events-none"
-  ></div>
+<!-- Floating Glossary Tooltip Popover -->
+<div
+  id="glossary-tooltip"
+  role="tooltip"
+  class="hidden fixed z-50 max-w-[calc(100vw-24px)] sm:max-w-xs rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-900 dark:bg-stone-800 text-stone-50 px-3.5 py-2.5 text-xs leading-relaxed shadow-xl pointer-events-none transition-opacity duration-150"
+></div>
 
   <!-- Toast Notification -->
   <div
@@ -1427,46 +1427,108 @@
         }
       });
 
-      // Floating Glossary Tooltip Hover/Tap
-      const tooltipEl = document.getElementById("glossary-tooltip");
-      function positionTooltip(target) {
-        const term = target.getAttribute("data-term");
-        const def = GLOSSARY[term];
-        if (!def) return;
-        tooltipEl.innerHTML = `<strong class="text-emerald-300">${escapeHtml(term)}:</strong> ${escapeHtml(def)}`;
-        tooltipEl.classList.remove("hidden");
+// Floating Glossary Tooltip Hover / Tap / Dismiss (Mobile-friendly)
+const tooltipEl = document.getElementById("glossary-tooltip");
+let activeTooltipTermEl = null;
 
-        const rect = target.getBoundingClientRect();
-        const tipRect = tooltipEl.getBoundingClientRect();
-        let top = rect.top - tipRect.height - 8;
-        if (top < 12) top = rect.bottom + 8;
-        let left = rect.left + rect.width / 2 - tipRect.width / 2;
-        left = Math.max(12, Math.min(window.innerWidth - tipRect.width - 12, left));
+function hideTooltip() {
+  if (!tooltipEl) return;
+  tooltipEl.classList.add("hidden");
+  if (activeTooltipTermEl) {
+    activeTooltipTermEl.removeAttribute("aria-expanded");
+    activeTooltipTermEl = null;
+  }
+}
 
-        tooltipEl.style.top = `${top}px`;
-        tooltipEl.style.left = `${left}px`;
-      }
+function positionTooltip(target) {
+  if (!tooltipEl || !target) return;
+  const term = target.getAttribute("data-term");
+  const def = GLOSSARY[term];
+  if (!def) return;
 
-      document.addEventListener("mouseover", (e) => {
-        const termEl = e.target.closest(".glossary-term");
-        if (termEl) positionTooltip(termEl);
-      });
+  activeTooltipTermEl = target;
+  target.setAttribute("aria-expanded", "true");
 
-      document.addEventListener("mouseout", (e) => {
-        if (e.target.closest(".glossary-term")) {
-          tooltipEl.classList.add("hidden");
-        }
-      });
+  tooltipEl.innerHTML = `
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <strong class="text-emerald-300 font-semibold">${escapeHtml(term)}:</strong>
+        <span class="text-stone-100">${escapeHtml(def)}</span>
+      </div>
+    </div>
+  `;
+  tooltipEl.classList.remove("hidden");
 
-      document.addEventListener("click", (e) => {
-        const termEl = e.target.closest(".glossary-term");
-        if (termEl) {
-          e.stopPropagation();
-          positionTooltip(termEl);
-        } else {
-          tooltipEl.classList.add("hidden");
-        }
-      });
+  const rect = target.getBoundingClientRect();
+  const tipRect = tooltipEl.getBoundingClientRect();
+  const pad = 12;
+
+  // Prefer above the term; flip below if near the top of the viewport (including under sticky header)
+  const minTop = 88;
+  let top = rect.top - tipRect.height - 8;
+  if (top < minTop) {
+    top = rect.bottom + 8;
+  }
+  top = Math.max(pad, Math.min(window.innerHeight - tipRect.height - pad, top));
+
+  let left = rect.left + rect.width / 2 - tipRect.width / 2;
+  left = Math.max(pad, Math.min(window.innerWidth - tipRect.width - pad, left));
+
+  tooltipEl.style.top = `${Math.round(top)}px`;
+  tooltipEl.style.left = `${Math.round(left)}px`;
+}
+
+// Desktop hover
+document.addEventListener("mouseover", (e) => {
+  if (window.matchMedia("(hover: hover)").matches) {
+    const termEl = e.target.closest(".glossary-term");
+    if (termEl) {
+      positionTooltip(termEl);
+    }
+  }
+});
+
+document.addEventListener("mouseout", (e) => {
+  if (window.matchMedia("(hover: hover)").matches) {
+    const fromTerm = e.target.closest(".glossary-term");
+    const toTerm = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".glossary-term") : null;
+    if (fromTerm && fromTerm !== toTerm) {
+      hideTooltip();
+    }
+  }
+});
+
+// Tap / click toggle on mobile and desktop
+document.addEventListener("click", (e) => {
+  const termEl = e.target.closest(".glossary-term");
+  if (termEl) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (activeTooltipTermEl === termEl && !tooltipEl.classList.contains("hidden")) {
+      hideTooltip();
+    } else {
+      positionTooltip(termEl);
+    }
+    return;
+  }
+  if (!tooltipEl.classList.contains("hidden")) {
+    hideTooltip();
+  }
+});
+
+// Dismiss immediately on scroll, touchstart outside, resize, or Escape key
+window.addEventListener("scroll", hideTooltip, { passive: true });
+window.addEventListener("resize", hideTooltip, { passive: true });
+document.addEventListener("touchstart", (e) => {
+  if (!e.target.closest(".glossary-term")) {
+    hideTooltip();
+  }
+}, { passive: true });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    hideTooltip();
+  }
+});
 
       // Floating Back-to-Top Pill
       const backToTopBtn = document.getElementById("back-to-top-btn");
