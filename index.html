@@ -79,6 +79,41 @@
       overflow: hidden;
     }
 
+    /* Sliding Pill Switch for Simple / Clinical Toggle */
+    .mode-switch-track {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      border-radius: 9999px;
+      padding: 2px;
+      user-select: none;
+    }
+    .mode-switch-thumb {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+      border-radius: 9999px;
+      background-color: #059669;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .mode-switch-track[data-mode="clinical"] .mode-switch-thumb {
+      transform: translateX(100%);
+    }
+    .mode-switch-label {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2px 10px;
+      font-size: 11px;
+      line-height: 1.25;
+      transition: color 0.22s ease;
+    }
+
     /* Color-Blindness Accessibility Simulation & High-Contrast Assist Modes */
     html[data-cvd="protanopia"] body {
       filter: url(#cvd-protanopia);
@@ -310,11 +345,37 @@
         </div>
       </div>
 
-      <!-- Animated Collapsible Panel 2: Health Focus Chips (All -> Simple/Clinical Toggle -> Systems/Goals) -->
+      <!-- Animated Collapsible Panel 2: Health Focus Chips (All -> Sliding Simple/Clinical Switch -> Systems/Goals) -->
       <div id="panel-systems" class="filter-drawer" aria-hidden="true">
         <div class="filter-drawer-inner">
           <div class="pt-1.5 border-t border-stone-100 dark:border-stone-800/80">
-            <div id="system-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Health focus filters"></div>
+            <div id="system-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Health focus filters">
+              <button
+                id="system-all-btn"
+                type="button"
+                data-system="All"
+                aria-pressed="true"
+                class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 shadow-2xs"
+              >
+                All Goals
+              </button>
+
+              <!-- Persistent Sliding Pill Switch -->
+              <button
+                id="plain-mode-btn"
+                type="button"
+                data-mode="simple"
+                aria-pressed="true"
+                title="Switch between Simple goals and Clinical body systems"
+                class="mode-switch-track border border-emerald-500/80 dark:border-emerald-600 bg-emerald-50/95 dark:bg-emerald-950/70 focus:outline-none"
+              >
+                <span class="mode-switch-thumb" aria-hidden="true"></span>
+                <span id="mode-label-simple" class="mode-switch-label font-bold text-white">Simple</span>
+                <span id="mode-label-clinical" class="mode-switch-label font-medium text-emerald-900 dark:text-emerald-200">Clinical</span>
+              </button>
+
+              <div id="system-dynamic-chips" class="contents"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -387,12 +448,12 @@
     <span>Top</span>
   </button>
 
-  <!-- Floating Glossary Tooltip Popover -->
-  <div
-    id="glossary-tooltip"
-    role="tooltip"
-    class="hidden fixed z-50 max-w-xs rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-900 dark:bg-stone-800 text-stone-50 px-3 py-2 text-xs leading-relaxed shadow-xl pointer-events-none"
-  ></div>
+<!-- Floating Glossary Tooltip Popover -->
+<div
+  id="glossary-tooltip"
+  role="tooltip"
+  class="hidden fixed z-50 max-w-[calc(100vw-24px)] sm:max-w-xs rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-900 dark:bg-stone-800 text-stone-50 px-3.5 py-2.5 text-xs leading-relaxed shadow-xl pointer-events-none transition-opacity duration-150"
+></div>
 
   <!-- Toast Notification -->
   <div
@@ -420,7 +481,7 @@
   <!-- Application Engine -->
   <script>
     (function () {
-      const INDEX_LAST_UPDATED = "Dec 6, 2026, 6:17 PM";
+      const INDEX_LAST_UPDATED = "Dec 6, 2026, 6:26 PM";
       const ENTRIES_LAST_UPDATED = typeof window.ENTRIES_LAST_UPDATED === "string" && window.ENTRIES_LAST_UPDATED.trim()
         ? window.ENTRIES_LAST_UPDATED.trim()
         : "Not loaded";
@@ -766,64 +827,58 @@
           `;
         }).join("");
 
-        // System chips: All button first, then Simple / Clinical toggle with clear switch cue, then specific systems/goals
-        const sysContainer = document.getElementById("system-chips");
+        // System chips: Update "All" button + persistent sliding Simple/Clinical switch + dynamic system buttons
         const allSys = SYSTEMS[0];
         const otherSystems = SYSTEMS.slice(1);
         const allActive = state.system === allSys.id;
-        const allLabel = state.plainLabels ? allSys.plain : allSys.clinical;
+        const allBtn = document.getElementById("system-all-btn");
+        if (allBtn) {
+          allBtn.textContent = state.plainLabels ? allSys.plain : allSys.clinical;
+          allBtn.setAttribute("aria-pressed", String(allActive));
+          allBtn.className = `inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 ${
+            allActive
+              ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 shadow-2xs"
+              : "bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700"
+          }`;
+        }
 
-        const allBtnHtml = `
-          <button
-            type="button"
-            data-system="${escapeHtml(allSys.id)}"
-            aria-pressed="${allActive}"
-            class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-              allActive
-                ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 shadow-2xs"
-                : "bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700"
-            }"
-          >
-            ${escapeHtml(allLabel)}
-          </button>
-        `;
+        // Slide the persistent thumb cleanly without replacing the button element
+        const modeBtn = document.getElementById("plain-mode-btn");
+        const simpleLabelEl = document.getElementById("mode-label-simple");
+        const clinicalLabelEl = document.getElementById("mode-label-clinical");
+        if (modeBtn && simpleLabelEl && clinicalLabelEl) {
+          modeBtn.setAttribute("data-mode", state.plainLabels ? "simple" : "clinical");
+          modeBtn.setAttribute("aria-pressed", String(state.plainLabels));
+          if (state.plainLabels) {
+            simpleLabelEl.className = "mode-switch-label font-bold text-white";
+            clinicalLabelEl.className = "mode-switch-label font-medium text-emerald-900 dark:text-emerald-200";
+          } else {
+            simpleLabelEl.className = "mode-switch-label font-medium text-emerald-900 dark:text-emerald-200";
+            clinicalLabelEl.className = "mode-switch-label font-bold text-white";
+          }
+        }
 
-        const activeModeName = state.plainLabels ? "Simple" : "Clinical";
-        const nextModeName = state.plainLabels ? "Clinical" : "Simple";
-
-        const modeToggleHtml = `
-          <button
-            id="plain-mode-btn"
-            type="button"
-            aria-pressed="${state.plainLabels}"
-            title="Currently viewing ${activeModeName} labels. Click to switch to ${nextModeName} labels."
-            class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/80 dark:border-emerald-600 bg-emerald-50/90 dark:bg-emerald-950/60 p-0.5 pr-2.5 text-xs transition-colors focus:outline-none"
-          >
-            <span class="rounded-full bg-emerald-600 text-white px-2.5 py-0.5 text-[11px] font-bold shadow-2xs">${activeModeName}</span>
-            <span class="text-[11px] font-medium text-emerald-900 dark:text-emerald-200">Switch to ${nextModeName}</span>
-          </button>
-        `;
-
-        const systemBtnsHtml = otherSystems.map((sys) => {
-          const active = state.system === sys.id;
-          const label = state.plainLabels ? sys.plain : sys.clinical;
-          return `
-            <button
-              type="button"
-              data-system="${escapeHtml(sys.id)}"
-              aria-pressed="${active}"
-              class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                active
-                  ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 shadow-2xs"
-                  : "bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700"
-              }"
-            >
-              ${escapeHtml(label)}
-            </button>
-          `;
-        }).join("");
-
-        sysContainer.innerHTML = allBtnHtml + modeToggleHtml + systemBtnsHtml;
+        const dynamicSysContainer = document.getElementById("system-dynamic-chips");
+        if (dynamicSysContainer) {
+          dynamicSysContainer.innerHTML = otherSystems.map((sys) => {
+            const active = state.system === sys.id;
+            const label = state.plainLabels ? sys.plain : sys.clinical;
+            return `
+              <button
+                type="button"
+                data-system="${escapeHtml(sys.id)}"
+                aria-pressed="${active}"
+                class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 ${
+                  active
+                    ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 shadow-2xs"
+                    : "bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700"
+                }"
+              >
+                ${escapeHtml(label)}
+              </button>
+            `;
+          }).join("");
+        }
 
         // Safety chips (High-Contrast Red Highlighting)
         const safeContainer = document.getElementById("safety-chips");
@@ -1372,46 +1427,108 @@
         }
       });
 
-      // Floating Glossary Tooltip Hover/Tap
-      const tooltipEl = document.getElementById("glossary-tooltip");
-      function positionTooltip(target) {
-        const term = target.getAttribute("data-term");
-        const def = GLOSSARY[term];
-        if (!def) return;
-        tooltipEl.innerHTML = `<strong class="text-emerald-300">${escapeHtml(term)}:</strong> ${escapeHtml(def)}`;
-        tooltipEl.classList.remove("hidden");
+// Floating Glossary Tooltip Hover / Tap / Dismiss (Mobile-friendly)
+const tooltipEl = document.getElementById("glossary-tooltip");
+let activeTooltipTermEl = null;
 
-        const rect = target.getBoundingClientRect();
-        const tipRect = tooltipEl.getBoundingClientRect();
-        let top = rect.top - tipRect.height - 8;
-        if (top < 12) top = rect.bottom + 8;
-        let left = rect.left + rect.width / 2 - tipRect.width / 2;
-        left = Math.max(12, Math.min(window.innerWidth - tipRect.width - 12, left));
+function hideTooltip() {
+  if (!tooltipEl) return;
+  tooltipEl.classList.add("hidden");
+  if (activeTooltipTermEl) {
+    activeTooltipTermEl.removeAttribute("aria-expanded");
+    activeTooltipTermEl = null;
+  }
+}
 
-        tooltipEl.style.top = `${top}px`;
-        tooltipEl.style.left = `${left}px`;
-      }
+function positionTooltip(target) {
+  if (!tooltipEl || !target) return;
+  const term = target.getAttribute("data-term");
+  const def = GLOSSARY[term];
+  if (!def) return;
 
-      document.addEventListener("mouseover", (e) => {
-        const termEl = e.target.closest(".glossary-term");
-        if (termEl) positionTooltip(termEl);
-      });
+  activeTooltipTermEl = target;
+  target.setAttribute("aria-expanded", "true");
 
-      document.addEventListener("mouseout", (e) => {
-        if (e.target.closest(".glossary-term")) {
-          tooltipEl.classList.add("hidden");
-        }
-      });
+  tooltipEl.innerHTML = `
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <strong class="text-emerald-300 font-semibold">${escapeHtml(term)}:</strong>
+        <span class="text-stone-100">${escapeHtml(def)}</span>
+      </div>
+    </div>
+  `;
+  tooltipEl.classList.remove("hidden");
 
-      document.addEventListener("click", (e) => {
-        const termEl = e.target.closest(".glossary-term");
-        if (termEl) {
-          e.stopPropagation();
-          positionTooltip(termEl);
-        } else {
-          tooltipEl.classList.add("hidden");
-        }
-      });
+  const rect = target.getBoundingClientRect();
+  const tipRect = tooltipEl.getBoundingClientRect();
+  const pad = 12;
+
+  // Prefer above the term; flip below if near the top of the viewport (including under sticky header)
+  const minTop = 88;
+  let top = rect.top - tipRect.height - 8;
+  if (top < minTop) {
+    top = rect.bottom + 8;
+  }
+  top = Math.max(pad, Math.min(window.innerHeight - tipRect.height - pad, top));
+
+  let left = rect.left + rect.width / 2 - tipRect.width / 2;
+  left = Math.max(pad, Math.min(window.innerWidth - tipRect.width - pad, left));
+
+  tooltipEl.style.top = `${Math.round(top)}px`;
+  tooltipEl.style.left = `${Math.round(left)}px`;
+}
+
+// Desktop hover
+document.addEventListener("mouseover", (e) => {
+  if (window.matchMedia("(hover: hover)").matches) {
+    const termEl = e.target.closest(".glossary-term");
+    if (termEl) {
+      positionTooltip(termEl);
+    }
+  }
+});
+
+document.addEventListener("mouseout", (e) => {
+  if (window.matchMedia("(hover: hover)").matches) {
+    const fromTerm = e.target.closest(".glossary-term");
+    const toTerm = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".glossary-term") : null;
+    if (fromTerm && fromTerm !== toTerm) {
+      hideTooltip();
+    }
+  }
+});
+
+// Tap / click toggle on mobile and desktop
+document.addEventListener("click", (e) => {
+  const termEl = e.target.closest(".glossary-term");
+  if (termEl) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (activeTooltipTermEl === termEl && !tooltipEl.classList.contains("hidden")) {
+      hideTooltip();
+    } else {
+      positionTooltip(termEl);
+    }
+    return;
+  }
+  if (!tooltipEl.classList.contains("hidden")) {
+    hideTooltip();
+  }
+});
+
+// Dismiss immediately on scroll, touchstart outside, resize, or Escape key
+window.addEventListener("scroll", hideTooltip, { passive: true });
+window.addEventListener("resize", hideTooltip, { passive: true });
+document.addEventListener("touchstart", (e) => {
+  if (!e.target.closest(".glossary-term")) {
+    hideTooltip();
+  }
+}, { passive: true });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    hideTooltip();
+  }
+});
 
       // Floating Back-to-Top Pill
       const backToTopBtn = document.getElementById("back-to-top-btn");
